@@ -6,6 +6,7 @@ import { DATA } from '../data.js';
 import { commitDraw, applyDraw, DRAW_COST } from '../game.js';
 import { speak, sfx, NUM_WORDS } from '../sound.js';
 import { go } from '../router.js';
+import { burst, raysHTML } from '../parts/effects.js';
 
 const TREE = `<svg aria-hidden="true" class="tree" viewBox="0 0 420 260" width="380" height="235">
 <circle cx="210" cy="120" r="118" fill="#5FB36A" stroke="#4A3B32" stroke-width="4"/>
@@ -13,10 +14,16 @@ const TREE = `<svg aria-hidden="true" class="tree" viewBox="0 0 420 260" width="
 <g fill="#FF7A8A" stroke="#4A3B32" stroke-width="2"><circle cx="110" cy="140" r="10"/><circle cx="300" cy="60" r="10"/><circle cx="320" cy="170" r="10"/></g>
 <rect x="170" y="234" width="80" height="26" rx="6" fill="#C99A6B"/></svg>`;
 
-const EGG = (cls = '') => `<svg aria-hidden="true" class="big-egg ${cls}" viewBox="0 0 120 140" width="150" height="175">
-<path d="M60 8c30 0 52 46 52 80 0 30-24 46-52 46S8 118 8 88C8 54 30 8 60 8z" fill="#FFF3D1" stroke="#4A3B32" stroke-width="4"/>
+const EGG = (cls = '', crack = 0) => `<svg aria-hidden="true" class="big-egg ${cls}" viewBox="0 0 120 140" width="170" height="198">
+<defs><radialGradient id="eggg" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="#FFFDF4"/><stop offset=".6" stop-color="#FFF0C2"/><stop offset="1" stop-color="#F2D58A"/></radialGradient></defs>
+<ellipse cx="60" cy="134" rx="40" ry="5" fill="#4A3B32" opacity=".18"/>
+<path d="M60 8c30 0 52 46 52 80 0 30-24 46-52 46S8 118 8 88C8 54 30 8 60 8z" fill="url(#eggg)" stroke="#4A3B32" stroke-width="4"/>
 <path d="M18 80l14-10 14 12 14-12 14 12 14-12 14 10" fill="none" stroke="#4A3B32" stroke-width="3.5" stroke-linejoin="round"/>
-<circle cx="42" cy="48" r="7" fill="#8FD694"/><circle cx="80" cy="108" r="8" fill="#BDE4FF"/><circle cx="82" cy="46" r="5" fill="#FF9EAD"/></svg>`;
+<circle cx="42" cy="48" r="7" fill="#8FD694"/><circle cx="80" cy="108" r="8" fill="#BDE4FF"/><circle cx="82" cy="46" r="5" fill="#FF9EAD"/>
+<path d="M34 28q6-10 16-12" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/>
+${crack >= 1 ? '<path d="M60 14l-6 12 8 6-6 12" fill="none" stroke="#4A3B32" stroke-width="3" stroke-linejoin="round"/>' : ''}
+${crack >= 2 ? '<path d="M62 32l12 4-4 10 10 6M54 44l-12 6 4 8" fill="none" stroke="#4A3B32" stroke-width="3" stroke-linejoin="round"/>' : ''}
+</svg>`;
 
 export function render(root, { resume = false } = {}) {
   let placed = 0;
@@ -92,10 +99,13 @@ export function render(root, { resume = false } = {}) {
 
   function viewShake() {
     s.querySelector('#basketN').textContent = berry();
-    main.innerHTML = `<div class="hatch-col reveal">${EGG('shake')}<p class="big-line">알이 흔들흔들…</p></div>`;
+    let crack = 0;
+    const paint = () => { main.innerHTML = `<div class="hatch-col reveal"><div class="egg-stage">${EGG('shake', crack)}</div><p class="big-line">${crack < 2 ? '알이 흔들흔들…' : '톡, 톡! 곧 나온다!'}</p></div>`; };
+    paint();
     sfx.crack();
-    later(() => { sfx.crack(); }, 700);
-    later(viewReveal, 1600);
+    later(() => { crack = 1; paint(); sfx.crack(); }, 700);
+    later(() => { crack = 2; paint(); sfx.crack(); }, 1400);
+    later(viewReveal, 2100);
   }
 
   function viewReveal() {
@@ -106,13 +116,14 @@ export function render(root, { resume = false } = {}) {
     const mate = 10 - num;
     sfx.sparkle();
     main.innerHTML = `<div class="hatch-col reveal">
-      <div class="pop">${friendSVG(r.id, { size: 230, label: name })}</div>
+      <div class="egg-stage">${raysHTML()}<div class="pop">${friendSVG(r.id, { size: 240, label: name, live: true })}</div></div>
       <h2 class="reveal-name">${r.isNew ? '새 친구! ' : ''}${esc(num)} ${esc(name)}</h2>
       <div class="bubble">${r.isNew ? '' : '또 만났네! 경험치가 쑥 올랐어. '}짝꿍 ${mate}이랑 만나면 10!</div>
       <div class="row center">
         <button class="btn" data-go="dex">도감 보기</button>
         ${berry() >= DRAW_COST ? '<button class="btn btn-primary" id="again">한 번 더</button>' : '<button class="btn btn-primary" data-go="village">마을로</button>'}
       </div></div>`;
+    burst(main.querySelector('.egg-stage'), 28);
     speak(`${r.isNew ? '새 친구' : '또 만났네'}, ${NUM_WORDS[num]} ${name}! 짝꿍 ${NUM_WORDS[mate]}이랑 만나면 열이야.`);
     const again = s.querySelector('#again');
     if (again) again.addEventListener('click', () => go('hatch'));

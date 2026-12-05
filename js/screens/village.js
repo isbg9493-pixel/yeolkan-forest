@@ -1,16 +1,18 @@
 // 마을 홈: 모든 길이 여기로 돌아온다
 import { el, hillsSVG, icon, walletPill, starTotal, wireGo, esc } from '../ui.js';
 import { friendSVG, friendName, levelOf } from '../parts/friend.js';
-import { store, berry } from '../store.js';
-import { DATA } from '../data.js';
+import { store, berry, unitOpen } from '../store.js';
+import { DATA, unitById } from '../data.js';
 import { speak, sfx } from '../sound.js';
 import { go } from '../router.js';
 import { DRAW_COST } from '../game.js';
 
 function nextStage() {
-  const prog = store.state.progress.u1 || {};
-  const st = DATA.unit1.stages.find((x) => !(prog[x.id] && prog[x.id].stars > 0));
-  return st || DATA.unit1.stages[DATA.unit1.stages.length - 1];
+  const uid = unitOpen(store.state.lastUnit) ? store.state.lastUnit : 'u1';
+  const unit = unitById(uid);
+  const prog = store.state.progress[uid] || {};
+  const st = unit.stages.find((x) => !(prog[x.id] && prog[x.id].stars > 0)) || unit.stages[unit.stages.length - 1];
+  return { ...st, no: `${uid.slice(1)}-${unit.stages.indexOf(st) + 1}` };
 }
 
 export function render(root) {
@@ -24,7 +26,7 @@ export function render(root) {
     : b >= DRAW_COST ? `열매가 ${b}개! 알을 뽑을 수 있어.` : `오늘은 ${st.name} 하러 갈까?`;
 
   const friendBlock = f
-    ? `${friendSVG(partner, { size: 190, label: friendName(partner, DATA.friends) })}
+    ? `${friendSVG(partner, { size: 200, label: friendName(partner, DATA.friends), live: true })}
        <span class="pill small">${esc(friendName(partner, DATA.friends))} · Lv.${levelOf(f.exp)}</span>`
     : `<div class="bob">${icon.egg(120, '#FFF3D1')}</div><span class="pill small">아직 친구가 없어</span>`;
 
@@ -45,7 +47,7 @@ ${hillsSVG('village')}
 <nav class="places">
   <button class="place primary" data-go="map">
     <svg aria-hidden="true" width="64" height="64" viewBox="0 0 64 64"><rect x="6" y="18" width="52" height="30" rx="8" fill="#FFF8EC" stroke="#4A3B32" stroke-width="2.5"/><g fill="#FF7A8A"><circle cx="16" cy="27" r="4"/><circle cx="26" cy="27" r="4"/><circle cx="36" cy="27" r="4"/><circle cx="46" cy="27" r="4"/><circle cx="16" cy="39" r="4"/><circle cx="26" cy="39" r="4"/></g><g fill="none" stroke="#C99A6B" stroke-width="2" stroke-dasharray="3 3"><circle cx="36" cy="39" r="4"/><circle cx="46" cy="39" r="4"/></g></svg>
-    <b>공부 숲길</b><span>${esc(st.id.replace('s', '1-'))} ${esc(st.name)}</span>
+    <b>공부 숲길</b><span>${esc(st.no)} ${esc(st.name)}</span>
   </button>
   <button class="place" data-go="hatch">
     <svg aria-hidden="true" width="64" height="64" viewBox="0 0 64 64"><path d="M32 8c13 0 22 18 22 32 0 11-9 18-22 18S10 51 10 40C10 26 19 8 32 8z" fill="#FFE9A8" stroke="#4A3B32" stroke-width="2.5"/><path d="M14 36l8-5 7 6 7-6 8 5 6-3" fill="none" stroke="#4A3B32" stroke-width="2.5" stroke-linejoin="round"/></svg>

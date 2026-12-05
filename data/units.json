@@ -1,0 +1,85 @@
+{
+  "units": [
+    {
+      "id": "u1", "title": "10 만들기", "line": "수 감각", "color": "berry",
+      "stages": [
+        { "id": "s1", "name": "없어요, 하나 있어요", "types": ["zeroOne"] },
+        { "id": "s2", "name": "열 칸 둥지 채우기", "types": ["fill"], "min": 3, "max": 9 },
+        { "id": "s3", "name": "짝꿍 찾기", "types": ["pair"] },
+        { "id": "s4", "name": "반짝 3초", "types": ["flash"], "min": 5, "max": 9, "showMs": 3000 },
+        { "id": "s5", "name": "열매 도전", "types": ["fill", "pair", "flash"], "min": 2, "max": 9, "showMs": 2500 }
+      ]
+    },
+    {
+      "id": "u2", "title": "10 묶음과 자리", "line": "수 감각", "color": "berry",
+      "stages": [
+        { "id": "s1", "name": "상자 보고 읽기", "types": ["bundleRead"], "max": 3 },
+        { "id": "s2", "name": "알 상자 만들기", "types": ["bundleBuild"], "max": 3 },
+        { "id": "s3", "name": "빈자리 0", "types": ["zeroPlace"] },
+        { "id": "s4", "name": "누가 더 많을까", "types": ["compare"] },
+        { "id": "s5", "name": "묶음 도전", "types": ["bundleRead", "bundleBuild", "zeroPlace", "compare"], "max": 4 }
+      ]
+    },
+    {
+      "id": "u3", "title": "더하기는 변화", "line": "변화", "color": "sky",
+      "stages": [
+        { "id": "s1", "name": "수직선 깡충", "types": ["jump"] },
+        { "id": "s2", "name": "10 하고 더", "types": ["tenPlus"] },
+        { "id": "s3", "name": "10 먼저 채우기", "types": ["make10add"] },
+        { "id": "s4", "name": "9는 10 빼기 1", "types": ["nineAdd"] },
+        { "id": "s5", "name": "더하기 도전", "types": ["jump", "tenPlus", "make10add", "nineAdd"] }
+      ]
+    },
+    {
+      "id": "u4", "title": "빼기는 차이", "line": "변화", "color": "sky",
+      "stages": [
+        { "id": "s1", "name": "꺼내고 남은 것", "types": ["takeAway"] },
+        { "id": "s2", "name": "몇 칸 떨어졌나", "types": ["gap"] },
+        { "id": "s3", "name": "10까지 내려가기", "types": ["backTo10"] },
+        { "id": "s4", "name": "몇 개 더 많아", "types": ["diffCompare"] },
+        { "id": "s5", "name": "빼기 도전", "types": ["takeAway", "gap", "backTo10", "diffCompare"] }
+      ]
+    },
+    {
+      "id": "u5", "title": "묶어 세기", "line": "넓이", "color": "sun",
+      "stages": [
+        { "id": "s1", "name": "줄 세기", "types": ["rows"] },
+        { "id": "s2", "name": "뛰어 세기", "types": ["skip"] },
+        { "id": "s3", "name": "짝 지어 세기", "types": ["pairsCount"] },
+        { "id": "s4", "name": "돌려도 같아", "types": ["rectSame"] },
+        { "id": "s5", "name": "묶음 세기 도전", "types": ["rows", "skip", "pairsCount", "rectSame"] }
+      ]
+    },
+    {
+      "id": "u6", "title": "똑같이 나누기", "line": "관계", "color": "leaf",
+      "stages": [
+        { "id": "s1", "name": "나눠 주기", "types": ["share"] },
+        { "id": "s2", "name": "반으로 나누기", "types": ["half"] },
+        { "id": "s3", "name": "평평하게 맞추기", "types": ["levelUp"] },
+        { "id": "s4", "name": "몇 묶음일까", "types": ["groupsOf"] },
+        { "id": "s5", "name": "나누기 도전", "types": ["share", "half", "levelUp", "groupsOf"] }
+      ]
+    },
+    {
+      "id": "u7", "title": "모양과 칸", "line": "도형", "color": "grape",
+      "stages": [
+        { "id": "s1", "name": "칸 세기", "types": ["countSquares"] },
+        { "id": "s2", "name": "어느 쪽이 넓을까", "types": ["sameArea"] },
+        { "id": "s3", "name": "옮겨도 같아", "types": ["slide"] },
+        { "id": "s4", "name": "네모 칸 세기", "types": ["rectCount"] },
+        { "id": "s5", "name": "모양 도전", "types": ["countSquares", "sameArea", "slide", "rectCount"] }
+      ]
+    },
+    {
+      "id": "u8", "title": "빠짐없이 세기", "line": "확률·논리", "color": "teal",
+      "stages": [
+        { "id": "s1", "name": "옷 입히기", "types": ["outfits"] },
+        { "id": "s2", "name": "줄 서기", "types": ["orders"] },
+        { "id": "s3", "name": "어느 상자에 있을까", "types": ["whereIs"] },
+        { "id": "s4", "name": "둘씩 짝 짓기", "types": ["pairsPick"] },
+        { "id": "s5", "name": "생각 도전", "types": ["outfits", "orders", "whereIs", "pairsPick"] }
+      ]
+    }
+  ],
+  "questionsPerStage": 5
+}

@@ -45,53 +45,69 @@ function leaves(n, color, stroke) {
   return out.join('');
 }
 
-export function friendSVG(id, { size = 160, label = '', mood = 'happy', ghost = false } = {}) {
+let gid = 0;
+function shade(hex, amt) {
+  const n = parseInt(hex.slice(1), 16);
+  const c = (v) => Math.max(0, Math.min(255, Math.round(v + (amt > 0 ? (255 - v) * amt : v * amt))));
+  const r = c(n >> 16), g = c((n >> 8) & 255), b = c(n & 255);
+  return `#${((1 << 24) | (r << 16) | (g << 8) | b).toString(16).slice(1)}`;
+}
+
+// live: 눈 깜빡임·잎 흔들림·숨쉬기 애니메이션 / mood: happy | sleep
+export function friendSVG(id, { size = 160, label = '', mood = 'happy', ghost = false, live = false } = {}) {
   const p = parseId(id);
   if (!p) return '';
   const ink = '#4A3B32';
+  const g = `f${++gid}`;
   const aria = label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"';
+  const cls = `friend${live ? ' live' : ''}`;
   if (ghost) {
-    return `<svg ${aria} width="${size}" height="${size}" viewBox="0 0 190 190"><path d="M95 60c42 0 64 30 64 62 0 34-26 52-64 52s-64-18-64-52c0-32 22-62 64-62z" fill="#EFE6DA" stroke="#C9B9A6" stroke-width="3" stroke-dasharray="8 7"/><text x="95" y="134" text-anchor="middle" font-family="Jua, sans-serif" font-size="46" fill="#B8A898">?</text></svg>`;
+    return `<svg class="${cls}" ${aria} width="${size}" height="${size}" viewBox="0 0 190 190"><path d="M95 60c42 0 64 30 64 62 0 34-26 52-64 52s-64-18-64-52c0-32 22-62 64-62z" fill="#EFE6DA" stroke="#C9B9A6" stroke-width="3" stroke-dasharray="8 7"/><text x="95" y="134" text-anchor="middle" font-family="Jua, sans-serif" font-size="46" fill="#B8A898">?</text></svg>`;
   }
+  const defs = (base) => `<defs>
+<radialGradient id="${g}b" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="${shade(base, 0.55)}"/><stop offset=".55" stop-color="${base}"/><stop offset="1" stop-color="${shade(base, -0.18)}"/></radialGradient>
+<radialGradient id="${g}s" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="${ink}" stop-opacity=".28"/><stop offset="1" stop-color="${ink}" stop-opacity="0"/></radialGradient>
+</defs>`;
+  const eyes = mood === 'sleep'
+    ? `<path d="M68 118q8 6 16 0M106 118q8 6 16 0" stroke="${ink}" stroke-width="4" fill="none" stroke-linecap="round"/>`
+    : `<g class="eyes"><ellipse cx="76" cy="118" rx="8.5" ry="9.5" fill="${ink}"/><ellipse cx="114" cy="118" rx="8.5" ry="9.5" fill="${ink}"/><circle cx="79.5" cy="114" r="3.2" fill="#fff"/><circle cx="117.5" cy="114" r="3.2" fill="#fff"/><circle cx="73.5" cy="122" r="1.6" fill="#fff" opacity=".8"/><circle cx="111.5" cy="122" r="1.6" fill="#fff" opacity=".8"/></g>`;
+  const mouth = mood === 'sleep'
+    ? `<ellipse cx="95" cy="140" rx="5" ry="4" fill="${ink}"/>`
+    : `<path d="M85 135q10 11 20 0" stroke="${ink}" stroke-width="3.2" fill="#FF9EAD" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const cheeks = `<ellipse cx="62" cy="136" rx="10" ry="6.5" fill="#FF7A8A" opacity=".45"/><ellipse cx="128" cy="136" rx="10" ry="6.5" fill="#FF7A8A" opacity=".45"/>`;
 
   if (p.combo) {
     const c = PAIR_COLORS[p.idx] || PAIR_COLORS[0];
-    return `<svg ${aria} width="${size}" height="${size}" viewBox="0 0 190 190">
-<ellipse cx="95" cy="180" rx="62" ry="8" fill="${ink}" opacity=".15"/>
+    return `<svg class="${cls}" ${aria} width="${size}" height="${size}" viewBox="0 0 190 190">${defs(c.body)}
+<ellipse cx="95" cy="180" rx="66" ry="9" fill="url(#${g}s)"/>
+<g class="body">
 <path d="M60 44l14 14 21-26 21 26 14-14-6 30H66z" fill="#FFD45C" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/>
-<path d="M95 62c46 0 70 32 70 64 0 36-28 54-70 54s-70-18-70-54c0-32 24-64 70-64z" fill="${c.body}" stroke="${ink}" stroke-width="3.5"/>
-<path d="M95 66v112" stroke="${c.light}" stroke-width="10" opacity=".6"/>
-<circle cx="74" cy="120" r="9" fill="${ink}"/><circle cx="116" cy="120" r="9" fill="${ink}"/><circle cx="77" cy="117" r="3" fill="#fff"/><circle cx="119" cy="117" r="3" fill="#fff"/>
-<ellipse cx="60" cy="140" rx="10" ry="6" fill="#FF7A8A" opacity=".55"/><ellipse cx="130" cy="140" rx="10" ry="6" fill="#FF7A8A" opacity=".55"/>
-<path d="M82 140q13 14 26 0" stroke="${ink}" stroke-width="3.5" fill="#FF9EAD" stroke-linecap="round"/>
-<text x="95" y="172" text-anchor="middle" font-family="Jua, sans-serif" font-size="20" fill="${ink}">10</text></svg>`;
+<circle cx="95" cy="36" r="5" fill="#FF7A8A" stroke="${ink}" stroke-width="2"/>
+<path d="M95 62c46 0 70 32 70 64 0 36-28 54-70 54s-70-18-70-54c0-32 24-64 70-64z" fill="url(#${g}b)" stroke="${ink}" stroke-width="3.5"/>
+<path d="M55 98c8-16 22-26 38-28" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".75"/>
+${eyes}${cheeks}${mouth}
+<text x="95" y="171" text-anchor="middle" font-family="Jua, sans-serif" font-size="20" fill="${ink}">10</text></g></svg>`;
   }
 
   const c = PAIR_COLORS[pairIndex(p.num)];
   const body = p.variant === 'b' ? c.light : c.body;
   const sparkles = p.variant === 'b'
-    ? `<g fill="#FFD45C" stroke="${ink}" stroke-width="1.5"><path d="M24 70l4 8 8 4-8 4-4 8-4-8-8-4 8-4z"/><path d="M164 96l3 6 6 3-6 3-3 6-3-6-6-3 6-3z"/><path d="M150 40l3 6 6 3-6 3-3 6-3-6-6-3 6-3z"/></g>`
+    ? `<g class="twinkle" fill="#FFD45C" stroke="${ink}" stroke-width="1.5"><path d="M24 70l4 8 8 4-8 4-4 8-4-8-8-4 8-4z"/><path d="M164 96l3 6 6 3-6 3-3 6-3-6-6-3 6-3z"/><path d="M150 40l3 6 6 3-6 3-3 6-3-6-6-3 6-3z"/></g>`
     : '';
   const scarf = p.variant === 'c'
-    ? `<path d="M44 150q51 22 102 0l-4 14q-47 18-94 0z" fill="#E8453C" stroke="${ink}" stroke-width="2.5"/><path d="M120 158l8 26-14-2z" fill="#E8453C" stroke="${ink}" stroke-width="2.5"/><g fill="#fff"><circle cx="40" cy="44" r="3"/><circle cx="160" cy="60" r="4"/><circle cx="26" cy="110" r="3"/></g>`
+    ? `<path d="M44 150q51 22 102 0l-4 14q-47 18-94 0z" fill="#E8453C" stroke="${ink}" stroke-width="2.5"/><path d="M50 156q45 16 90 0" stroke="#fff" stroke-width="3" stroke-dasharray="6 6" fill="none" opacity=".8"/><path d="M120 158l8 26-14-2z" fill="#E8453C" stroke="${ink}" stroke-width="2.5"/><g fill="#fff"><circle cx="40" cy="44" r="3"/><circle cx="160" cy="60" r="4"/><circle cx="26" cy="110" r="3"/></g>`
     : '';
-  const eyes = mood === 'sleep'
-    ? `<path d="M68 118q8 6 16 0M106 118q8 6 16 0" stroke="${ink}" stroke-width="4" fill="none" stroke-linecap="round"/>`
-    : `<circle cx="76" cy="118" r="8" fill="${ink}"/><circle cx="114" cy="118" r="8" fill="${ink}"/><circle cx="79" cy="115" r="2.6" fill="#fff"/><circle cx="117" cy="115" r="2.6" fill="#fff"/>`;
-  const mouth = mood === 'sleep'
-    ? `<ellipse cx="95" cy="140" rx="5" ry="4" fill="${ink}"/>`
-    : `<path d="M86 136q9 9 18 0" stroke="${ink}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
-
-  return `<svg ${aria} width="${size}" height="${size}" viewBox="0 0 190 190">
-<ellipse cx="95" cy="180" rx="58" ry="8" fill="${ink}" opacity=".15"/>
+  return `<svg class="${cls}" ${aria} width="${size}" height="${size}" viewBox="0 0 190 190">${defs(body)}
+<ellipse cx="95" cy="180" rx="60" ry="8.5" fill="url(#${g}s)"/>
 ${sparkles}
-${leaves(p.num, c.leaf, ink)}
-<path d="M95 60c42 0 64 30 64 62 0 34-26 52-64 52s-64-18-64-52c0-32 22-62 64-62z" fill="${body}" stroke="${ink}" stroke-width="3"/>
-<path d="M58 96c6-14 18-22 30-24" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".7"/>
-${eyes}
-<ellipse cx="64" cy="136" rx="9" ry="6" fill="#FF7A8A" opacity=".55"/><ellipse cx="126" cy="136" rx="9" ry="6" fill="#FF7A8A" opacity=".55"/>
-${mouth}
-${scarf}
+<g class="body">
+<g class="leaves">${leaves(p.num, c.leaf, ink)}</g>
+<path d="M95 60c42 0 64 30 64 62 0 34-26 52-64 52s-64-18-64-52c0-32 22-62 64-62z" fill="url(#${g}b)" stroke="${ink}" stroke-width="3"/>
+<path d="M150 128c-4 22-24 38-55 38" stroke="${shade(body, -0.25)}" stroke-width="5" stroke-linecap="round" fill="none" opacity=".35"/>
+<path d="M58 96c6-14 18-22 30-24" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".8"/>
+<circle cx="104" cy="74" r="4" fill="#fff" opacity=".7"/>
+${eyes}${cheeks}${mouth}
+${scarf}</g>
 </svg>`;
 }
 

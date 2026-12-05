@@ -49,7 +49,7 @@ export function render(root) {
     const id = store.state.partner;
     const f = id ? store.state.friends[id] : null;
     if (f) {
-      $('#friend').innerHTML = `<div class="bob">${friendSVG(id, { size: 170, label: friendName(id, DATA.friends) })}</div><span class="pill small">${esc(friendName(id, DATA.friends))} · Lv.${levelOf(f.exp)}</span>`;
+      $('#friend').innerHTML = `<div class="bob">${friendSVG(id, { size: 170, label: friendName(id, DATA.friends), live: true })}</div><span class="pill small">${esc(friendName(id, DATA.friends))} · Lv.${levelOf(f.exp)}</span>`;
       $('#lvLabel').textContent = levelOf(f.exp) >= 9 ? '최고 레벨!' : `다음 레벨까지 ${30 - expInLevel(f.exp)}`;
       $('#bar').style.width = `${levelOf(f.exp) >= 9 ? 100 : (expInLevel(f.exp) / 30) * 100}%`;
       $('#feed').disabled = berry() < FEED_COST;

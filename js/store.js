@@ -15,7 +15,8 @@ const DEFAULT = {
   partner: '',           // 마을·방에 나오는 친구 id
   items: {},             // { rug: true }
   room: {},              // { slot1: 'rug' }
-  settings: { limitOn: false, playMin: 20, drawMax: 3, sound: true, pin: '0000' },
+  settings: { limitOn: false, playMin: 20, drawMax: 3, sound: true, pin: '0000', units: { u1: true }, openStages: false },
+  lastUnit: 'u1',
   daily: {},             // { 20261206: { playMs, draws } }
   pending: null,         // { draw: { result, at } }
   meta: { sinceNew: 0 },
@@ -160,4 +161,10 @@ export function resetAll() {
   store.state.profile.createdAt = Date.now();
   saveLocal();
   if (fb) fb.write({ ...toRemote(store.state), attempts: null }).catch(() => {});
+}
+
+// ---------- 단원 개방(부모가 정함) ----------
+export function unitOpen(id) {
+  if (id === 'u1') return true;
+  return !!(store.state.settings.units && store.state.settings.units[id]);
 }

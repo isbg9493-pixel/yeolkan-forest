@@ -10,7 +10,7 @@ export function render(root) {
 ${hillsSVG('village')}
 <div class="start-box">
   <h1 class="start-title">열칸숲</h1>
-  <div class="bob">${friendSVG('n7a', { size: 200, label: '수 친구' })}</div>
+  <div class="bob">${friendSVG('n7a', { size: 220, label: '수 친구', live: true })}</div>
   <button class="btn btn-primary start-btn" id="startBtn">소리 켜고 시작!</button>
   <p class="muted start-note">소리가 안 나면 아이패드 옆 무음 스위치를 확인해 주세요</p>
 </div>

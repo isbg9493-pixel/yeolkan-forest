@@ -2,15 +2,17 @@
 import { el, icon, esc, wireGo } from '../ui.js';
 import { friendSVG } from '../parts/friend.js';
 import { store, addBerry } from '../store.js';
-import { DATA } from '../data.js';
+import { unitById } from '../data.js';
 import { scoreStage, recordStage, DRAW_COST } from '../game.js';
 import { speak, sfx } from '../sound.js';
 import { go } from '../router.js';
+import { burst } from '../parts/effects.js';
 
-export function render(root, { stageId, results = [], ms = 0 } = {}) {
-  const stage = DATA.unit1.stages.find((x) => x.id === stageId) || DATA.unit1.stages[0];
+export function render(root, { unitId = 'u1', stageId, results = [], ms = 0 } = {}) {
+  const unit = unitById(unitId);
+  const stage = unit.stages.find((x) => x.id === stageId) || unit.stages[0];
   const { stars, berries, first } = scoreStage(results);
-  recordStage('u1', stage.id, stars, ms);
+  recordStage(unit.id, stage.id, stars, ms);
   const total = addBerry(berries);
   const partner = store.state.partner && store.state.partner[0] === 'n' ? store.state.partner : 'n7a';
   const canDraw = total >= DRAW_COST;
@@ -32,6 +34,7 @@ export function render(root, { stageId, results = [], ms = 0 } = {}) {
   <div class="row center">${friendSVG(partner, { size: 110 })}<div class="bubble">${esc(line)}</div></div>
   <div class="row center">
     <button class="btn" data-go="village">마을로</button>
+    <button class="btn" id="again">한 번 더</button>
     <button class="btn" data-go="map">다른 길</button>
     ${canDraw ? '<button class="btn btn-primary" data-go="hatch">알 뽑으러 가기</button>' : ''}
   </div>
@@ -39,7 +42,9 @@ export function render(root, { stageId, results = [], ms = 0 } = {}) {
 </section>`);
   root.appendChild(s);
   wireGo(s, go);
+  s.querySelector('#again').addEventListener('click', () => go('play', { unitId: unit.id, stageId: stage.id }));
   sfx.sparkle();
+  burst(s.querySelector('.stars'), 26);
   const t = setTimeout(() => speak(`별 ${stars}개! 열매 ${berries}개를 받았어. ${line}`), 600);
   return () => clearTimeout(t);
 }
