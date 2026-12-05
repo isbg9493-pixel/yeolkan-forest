@@ -1,0 +1,13 @@
+{
+  "items": [
+    { "id": "mushroom_lamp", "name": "버섯 등", "price": 10 },
+    { "id": "plant", "name": "새싹 화분", "price": 10 },
+    { "id": "ball", "name": "통통 공", "price": 10 },
+    { "id": "rug", "name": "동글 러그", "price": 20 },
+    { "id": "star_light", "name": "별 전구", "price": 20 },
+    { "id": "bookshelf", "name": "책꽂이", "price": 20 },
+    { "id": "bed", "name": "구름 침대", "price": 30 },
+    { "id": "window_flower", "name": "꽃 창문", "price": 30 }
+  ],
+  "slots": 6
+}

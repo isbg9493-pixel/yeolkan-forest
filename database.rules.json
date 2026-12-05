@@ -1,0 +1,22 @@
+{
+  "rules": {
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid",
+        "wallet": {
+          "berry": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 9999" }
+        },
+        "profile": {
+          "name": { ".validate": "newData.isString() && newData.val().length <= 12" }
+        },
+        "settings": {
+          "pin": { ".validate": "newData.isString() && newData.val().matches(/^[0-9]{4}$/)" }
+        },
+        "attempts": {
+          "$id": { ".validate": "newData.hasChildren(['stage', 'ok', 'ms', 'at'])" }
+        }
+      }
+    }
+  }
+}
