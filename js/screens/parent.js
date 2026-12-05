@@ -2,7 +2,7 @@
 import { el, esc, homeButton, wireGo, toast } from '../ui.js';
 import { store, update, daily, resetAll, currentLevel } from '../store.js';
 import { unitById, levels, levelOfUnit, stageNo, splitStageKey } from '../data.js';
-import { setEnabled, sfx } from '../sound.js';
+import { setEnabled, sfx, speak, koreanVoices, setVoicePrefs, currentVoiceName } from '../sound.js';
 import { go } from '../router.js';
 
 export function render(root) {
@@ -74,6 +74,9 @@ export function render(root) {
       <div class="card stack">
         <h2>설정</h2>
         <label class="set-row"><span>소리</span><input type="checkbox" id="sound" ${st.sound !== false ? 'checked' : ''}></label>
+        <div class="set-row"><span>목소리</span><span class="row"><select id="voice" class="voice-select"></select><button class="btn small-btn" id="tryVoice">들어 보기</button></span></div>
+        <div class="set-row"><span>말 빠르기</span><span class="stepper"><button class="btn small-btn" data-rate="-0.1">-</button><b>${Math.round((st.rate || 1) * 100)}%</b><button class="btn small-btn" data-rate="0.1">+</button></span></div>
+        <p class="muted small-note">목소리가 기계 같으면 기기에 더 좋은 한국어 목소리를 받아 주세요. 아이패드·아이폰: 설정 → 손쉬운 사용 → 읽기 및 말하기 → 음성 → 한국어 → '유나'의 향상된(또는 프리미엄) 음성 받기. 맥: 시스템 설정 → 손쉬운 사용 → 읽기 및 말하기 → 시스템 음성에서 한국어 음성 추가. 받은 뒤 앱을 다시 열고 위에서 고르면 돼요.</p>
         <label class="set-row"><span>3D 숲섬<br><small class="muted">기기가 느리면 끄세요. 끄면 2D 그림으로 보여요</small></span><input type="checkbox" id="use3d" ${st.use3d !== false ? 'checked' : ''}></label>
         <label class="set-row"><span>하루 한도 켜기</span><input type="checkbox" id="limitOn" ${st.limitOn ? 'checked' : ''}></label>
         <div class="set-row"><span>하루 공부 시간</span><span class="stepper"><button class="btn small-btn" data-step="playMin:-5">-</button><b>${st.playMin}분</b><button class="btn small-btn" data-step="playMin:5">+</button></span></div>
@@ -93,6 +96,22 @@ export function render(root) {
       </div>
       <div class="card" id="statCard"><h2>학습 기록</h2><div id="stats">${statsHTML()}</div></div>
     </div>`;
+    const vs = koreanVoices();
+    const sel = body.querySelector('#voice');
+    const curName = st.voice || currentVoiceName();
+    sel.innerHTML = vs.length
+      ? `<option value="">자동(가장 좋은 목소리)</option>${vs.map((v) => `<option value="${esc(v.name)}" ${v.name === st.voice ? 'selected' : ''}>${esc(v.name)}${v.localService === false ? ' (온라인)' : ''}</option>`).join('')}`
+      : '<option value="">한국어 목소리가 없어요</option>';
+    if (!st.voice) sel.value = '';
+    sel.addEventListener('change', () => { update({ 'settings/voice': sel.value }); setVoicePrefs({ name: sel.value, rate: store.state.settings.rate }); speak('안녕! 나는 열칸숲 친구야. 같이 10을 만들어 볼까?'); });
+    body.querySelector('#tryVoice').addEventListener('click', () => speak(`안녕! 나는 열칸숲 친구야. 7 더하기 3은 10! 지금 목소리는 ${currentVoiceName() || curName || '기본 목소리'}야.`));
+    body.querySelectorAll('[data-rate]').forEach((b) => b.addEventListener('click', () => {
+      const r = Math.round(Math.max(0.7, Math.min(1.3, (store.state.settings.rate || 1) + Number(b.dataset.rate))) * 10) / 10;
+      update({ 'settings/rate': r });
+      setVoicePrefs({ name: store.state.settings.voice, rate: r });
+      mainView();
+      speak('이 빠르기는 어때?');
+    }));
     body.querySelector('#use3d').addEventListener('change', (e) => { update({ 'settings/use3d': e.target.checked }); toast(e.target.checked ? '3D를 켰어요' : '3D를 껐어요(2D 그림)'); });
     body.querySelector('#sound').addEventListener('change', (e) => { update({ 'settings/sound': e.target.checked }); setEnabled(e.target.checked); });
     body.querySelectorAll('[data-unit]').forEach((c) => c.addEventListener('change', () => { update({ [`settings/units/${c.dataset.unit}`]: c.checked }); toast(c.checked ? '단원을 열었어요' : '단원을 닫았어요'); }));

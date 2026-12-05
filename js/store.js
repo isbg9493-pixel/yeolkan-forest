@@ -16,7 +16,7 @@ const DEFAULT = {
   partner: '',           // 마을·방에 나오는 친구 id
   items: {},             // { rug: true }
   room: {},              // { slot1: 'rug' }
-  settings: { limitOn: false, playMin: 20, drawMax: 3, sound: true, pin: '0000', units: { u1: true }, openStages: false, level: 'k6', use3d: true },
+  settings: { limitOn: false, playMin: 20, drawMax: 3, sound: true, pin: '0000', units: { u1: true }, openStages: false, level: 'k6', use3d: true, voice: '', rate: 1 },
   lastUnit: 'u1',
   daily: {},             // { 20261206: { playMs, draws } }
   pending: null,         // { draw: { result, at } }

@@ -1,5 +1,6 @@
 // 시작: 데이터·기록을 읽고 화면을 등록한 뒤 시작 화면을 띄운다
-import { loadStore } from './store.js';
+import { loadStore, store } from './store.js';
+import { setVoicePrefs } from './sound.js';
 import { loadData } from './data.js';
 import { register, go } from './router.js';
 import * as start from './screens/start.js';
@@ -21,6 +22,7 @@ async function boot() {
   const app = document.getElementById('app');
   try {
     await Promise.all([loadData(), loadStore()]);
+    setVoicePrefs({ name: store.state.settings.voice, rate: store.state.settings.rate });
     go('start');
   } catch (e) {
     console.error(e);

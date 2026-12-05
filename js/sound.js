@@ -1,7 +1,7 @@
 // 효과음(Web Audio)과 음성(브라우저 TTS). 소리는 모두 이 파일에서만 낸다.
 let ctx = null;
 let enabled = true;
-let voice = null;
+let voice = null; // 고른 한국어 목소리
 
 export const NUM_WORDS = ['영', '하나', '둘', '셋', '넷', '다섯', '여섯', '일곱', '여덟', '아홉', '열'];
 
@@ -45,29 +45,75 @@ export const sfx = {
   crack() { tone(180, 0.12, 'sawtooth', 0.08); tone(140, 0.12, 'sawtooth', 0.06, 0.1); }
 };
 
+// ---------- 음성 ----------
+// 브라우저에 깔린 한국어 목소리 중 가장 자연스러운 것을 고른다.
+// 순서: 프리미엄 > 향상된 > 온라인(Natural) > 유나 > 구글 > 아무 한국어. 부모가 고른 목소리가 있으면 그것.
+let wantName = '';
+let baseRate = 1;
+const RANK = [/premium|프리미엄/i, /enhanced|향상/i, /natural|online/i, /yuna|유나/i, /google/i, /sunhi|injoon|heami|ko/i];
+
+export function koreanVoices() {
+  if (!canSpeak()) return [];
+  return window.speechSynthesis.getVoices().filter((v) => v.lang && v.lang.toLowerCase().replace('_', '-').startsWith('ko'));
+}
+function score(v) {
+  const i = RANK.findIndex((r) => r.test(v.name));
+  return (i < 0 ? 99 : i) - (v.localService === false ? 0.5 : 0);
+}
 function pickVoice() {
-  if (!('speechSynthesis' in window)) return;
-  const vs = window.speechSynthesis.getVoices();
-  voice = vs.find((v) => v.lang === 'ko-KR') || vs.find((v) => v.lang && v.lang.startsWith('ko')) || null;
+  const ko = koreanVoices();
+  voice = (wantName && ko.find((v) => v.name === wantName)) || ko.sort((a, b) => score(a) - score(b))[0] || null;
 }
 if ('speechSynthesis' in window) {
   pickVoice();
-  window.speechSynthesis.onvoiceschanged = pickVoice;
+  window.speechSynthesis.addEventListener ? window.speechSynthesis.addEventListener('voiceschanged', pickVoice) : (window.speechSynthesis.onvoiceschanged = pickVoice);
 }
+// 부모 화면에서 정한 목소리·빠르기
+export function setVoicePrefs({ name = '', rate = 1 } = {}) {
+  wantName = name || '';
+  baseRate = Math.max(0.7, Math.min(1.3, Number(rate) || 1));
+  pickVoice();
+}
+export function currentVoiceName() { return voice ? voice.name : ''; }
 
 export function canSpeak() { return 'speechSynthesis' in window; }
 
-export function speak(text, { rate = 0.95, onend } = {}) {
+// 기호·숫자식을 말로 바꾼다(그대로 두면 '엑스', '마이너스 기호' 처럼 어색하게 읽음)
+export function toSpeech(text) {
+  return String(text)
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '')
+    .replace(/(\d)\s*cm²/g, '$1 제곱센티미터').replace(/(\d)\s*cm/g, '$1 센티미터')
+    .replace(/(\d+(?:\.\d+)?)\s*km\/시/g, '시속 $1 킬로미터').replace(/(\d)\s*km/g, '$1 킬로미터').replace(/(\d+(?:\.\d+)?)\s*m\/초/g, '초속 $1 미터').replace(/(\d)\s*m\b/g, '$1 미터')
+    .replace(/(\d)\s*°C/g, '$1 도').replace(/(\d)\s*°/g, '$1 도')
+    .replace(/√\s*(\d+)/g, '루트 $1')
+    .replace(/(\w)²/g, '$1 제곱')
+    .replace(/(\d+)\/(\d+)/g, '$2분의 $1')
+    .replace(/\s*×\s*/g, ' 곱하기 ').replace(/\s*÷\s*/g, ' 나누기 ')
+    .replace(/([\d)□xy])\s*[−-]\s*/g, '$1 빼기 ').replace(/[−-]\s*(?=\d)/g, '마이너스 ')
+    .replace(/\s*\+\s*/g, ' 더하기 ')
+    .replace(/\s*=\s*/g, ' 는 ')
+    .replace(/□/g, '네모').replace(/(\d)x\b/g, '$1 엑스').replace(/\bx\b/g, '엑스').replace(/\by\b/g, '와이')
+    .replace(/[→↔]/g, ', ').replace(/~/g, '부터 ').replace(/[<>()]/g, ' ')
+    .replace(/[·…]/g, ', ').replace(/\s+/g, ' ').trim();
+}
+
+// 긴 말은 문장마다 끊어 읽는다(한 번에 길게 읽으면 억양이 무너지고, 크롬은 15초쯤에서 끊긴다)
+export function speak(text, { rate = 1, onend } = {}) {
   if (!enabled || !canSpeak() || !text) { if (onend) onend(); return; }
   const s = window.speechSynthesis;
   s.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = 'ko-KR';
-  if (voice) u.voice = voice;
-  u.rate = rate;
-  u.pitch = 1.15;
-  if (onend) u.onend = onend;
-  s.speak(u);
+  const parts = toSpeech(text).split(/(?<=[.!?])\s+/).filter(Boolean);
+  if (!parts.length) { if (onend) onend(); return; }
+  parts.forEach((p, i) => {
+    const u = new SpeechSynthesisUtterance(p);
+    u.lang = 'ko-KR';
+    if (voice) u.voice = voice;
+    u.rate = Math.max(0.6, Math.min(1.4, baseRate * rate));
+    u.pitch = 1.03; // 너무 높이면 기계처럼 들린다
+    if (onend && i === parts.length - 1) u.onend = onend;
+    s.speak(u);
+  });
 }
 
 export function stopSpeak() {
@@ -78,5 +124,5 @@ export function stopSpeak() {
 export function countAloud(from, to) {
   const words = [];
   for (let i = from; i <= to; i++) words.push(NUM_WORDS[i] || String(i));
-  speak(words.join(', '), { rate: 0.85 });
+  speak(words.join(', '), { rate: 0.9 });
 }

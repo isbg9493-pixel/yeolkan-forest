@@ -367,3 +367,5 @@ button.tf-cell { cursor: pointer; }
 .world-on .village .partner { margin-top: auto; }
 .world-on .village .partner { display: none; }
 .world-on .three .big-line { background: rgba(255, 255, 255, .88); border-radius: 18px; padding: 6px 16px; }
+.voice-select { min-height: 48px; max-width: 260px; font: inherit; font-size: var(--fs-small); border-radius: 14px; border: 2px solid var(--muted); background: var(--paper); color: var(--ink); padding: 0 10px; }
+.small-note { font-size: var(--fs-small); line-height: 1.45; }
