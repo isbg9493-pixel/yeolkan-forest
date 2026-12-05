@@ -13,8 +13,14 @@
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/screens.css">
+<!-- 3D(마을·알 부화 기계·친구)용 three.js. 못 불러오면 2D 그림으로 그대로 돌아간다 -->
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+               "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }
+</script>
 </head>
 <body>
+<canvas id="world" hidden aria-hidden="true"></canvas>
 <div id="app"><section class="screen center"><p style="font-family:Jua,sans-serif;font-size:28px">숲으로 가는 중…</p></section></div>
 <script type="module" src="js/app.js"></script>
 </body>

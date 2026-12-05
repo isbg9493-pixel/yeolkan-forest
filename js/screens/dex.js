@@ -1,4 +1,5 @@
 // 친구 도감: 27마리 + 짝꿍 합체 5마리. 친구를 누르면 마을·방 대표 친구로 정한다.
+// 3D가 되면 그림을 3D 썸네일로 바꿔 낀다(못 하면 2D 그림 그대로).
 import { el, esc, homeButton, walletPill, wireGo, toast } from '../ui.js';
 import { friendSVG, friendName, allFriendIds } from '../parts/friend.js';
 import { store, update } from '../store.js';
@@ -6,6 +7,7 @@ import { DATA } from '../data.js';
 import { comboReady, makeCombo, hasNumber, countOfNumber } from '../game.js';
 import { speak, sfx, NUM_WORDS } from '../sound.js';
 import { go } from '../router.js';
+import { thumb } from '../three/index.js';
 
 export function render(root) {
   const data = DATA.friends;
@@ -43,6 +45,22 @@ export function render(root) {
       return `<div class="pair-row"><span class="numball${ha ? ' on' : ''}">${a}</span><span class="pair-line"></span><span class="numball${hb ? ' on' : ''}">${b}</span>${right}</div>`;
     }).join('');
     s.querySelector('#pairs').innerHTML = pairs;
+    upgrade3D();
+  }
+
+  // 2D 그림 → 3D 썸네일(한 칸씩 차례로, 화면이 멈추지 않게)
+  let alive = true;
+  async function upgrade3D() {
+    const tiles = Array.from(s.querySelectorAll('.tile'));
+    for (const t of tiles) {
+      if (!alive) return;
+      const id = t.dataset.id;
+      const url = await thumb(id, { ghost: !store.state.friends[id] && id[0] === 'n' });
+      if (!url || !alive) return;
+      const svg = t.querySelector('svg');
+      if (svg) svg.outerHTML = `<img class="dex-thumb" src="${url}" alt="" width="${t.classList.contains('mini') ? 56 : 76}" height="${t.classList.contains('mini') ? 56 : 76}">`;
+      await new Promise((r) => setTimeout(r, 0));
+    }
   }
 
   s.addEventListener('click', (e) => {
@@ -72,5 +90,5 @@ export function render(root) {
 
   draw();
   const t = setTimeout(() => speak('친구를 누르면 대표 친구가 돼.'), 300);
-  return () => clearTimeout(t);
+  return () => { alive = false; clearTimeout(t); };
 }

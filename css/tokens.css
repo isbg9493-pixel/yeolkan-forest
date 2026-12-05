@@ -21,6 +21,14 @@
   --peach: #FFE9C7;
   --pink: #FFD9DE;
 
+  /* 노선 색 */
+  --line-berry: #FF7A8A;
+  --line-sky: #4D9BE8;
+  --line-sun: #F2B705;
+  --line-leaf: #5FB36A;
+  --line-grape: #9B6BE8;
+  --line-teal: #14A3A3;
+
   --font-title: 'Jua', 'Apple SD Gothic Neo', sans-serif;
   --font-body: 'Gowun Dodum', 'Apple SD Gothic Neo', sans-serif;
 

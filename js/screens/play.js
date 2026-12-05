@@ -3,7 +3,7 @@
 import { el, icon, esc, shuffle, toast, $$ } from '../ui.js';
 import { friendSVG } from '../parts/friend.js';
 import { store, addAttempt, addPlayMs } from '../store.js';
-import { DATA, unitById } from '../data.js';
+import { DATA, unitById, stageNo as stageNoOf, levelOfUnit } from '../data.js';
 import { speak, sfx, countAloud } from '../sound.js';
 import { go } from '../router.js';
 import { makeQuestions, makeQuestion } from '../questions/index.js';
@@ -15,7 +15,7 @@ const SPEED = () => (window.__yeolkanFast ? 0.08 : 1); // 자동 점검 때만 �
 export function render(root, { unitId = 'u1', stageId = 's1' } = {}) {
   const unit = unitById(unitId);
   const stage = unit.stages.find((x) => x.id === stageId) || unit.stages[0];
-  const stageNo = `${unitId.slice(1)}-${unit.stages.indexOf(stage) + 1}`;
+  const stageNo = `${levelOfUnit(unitId).name} ${stageNoOf(unitId, stage.id)}`;
   const scored = DATA.units.questionsPerStage || 5;
   const qs = makeQuestions(unitId, stage, scored);
   const results = [];

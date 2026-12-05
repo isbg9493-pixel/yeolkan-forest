@@ -1,14 +1,14 @@
-// 부모 화면: PIN(처음 0000) → 소리·하루 한도·PIN 바꾸기·기록 요약·계정 연결·초기화
+// 부모 화면: PIN(처음 0000) → 학년(나이)·단원 열기·소리·하루 한도·PIN 바꾸기·기록 요약·계정 연결·초기화
 import { el, esc, homeButton, wireGo, toast } from '../ui.js';
-import { store, update, daily, resetAll } from '../store.js';
-import { DATA, unitById } from '../data.js';
+import { store, update, daily, resetAll, currentLevel } from '../store.js';
+import { unitById, levels, levelOfUnit, stageNo, splitStageKey } from '../data.js';
 import { setEnabled, sfx } from '../sound.js';
 import { go } from '../router.js';
 
 export function render(root) {
   let entered = '';
   let resetArmed = false;
-  let statUnit = store.state.lastUnit || 'u1';
+  let statUnit = currentLevel().units.includes(store.state.lastUnit) ? store.state.lastUnit : currentLevel().units[0];
   const s = el(`<section class="screen parent">
 <header class="topbar">${homeButton()}<h1>부모 화면</h1><span></span></header>
 <div id="body"></div>
@@ -26,19 +26,20 @@ export function render(root) {
   function statsHTML() {
     const att = store.state.attempts || [];
     const unit = unitById(statUnit);
-    const tabs = DATA.units.units.map((u, i) => `<button class="btn small-btn${u.id === statUnit ? ' btn-sun' : ''}" data-stat="${u.id}">${i + 1}</button>`).join('');
+    const tabs = currentLevel().units.map((id, i) => `<button class="btn small-btn${id === statUnit ? ' btn-sun' : ''}" data-stat="${id}">${i + 1}</button>`).join('');
     const rows = unit.stages.map((st, i) => {
       const a = att.filter((x) => x.stage === `${unit.id}${st.id}`);
       const first = a.filter((x) => x.ok && x.hint === 0).length;
       const p = (store.state.progress[unit.id] || {})[st.id] || {};
       const rate = a.length ? Math.round((first / a.length) * 100) : null;
-      return `<tr><td>${unit.id.slice(1)}-${i + 1} ${esc(st.name)}</td><td class="num">${p.tries || 0}</td><td class="num">${a.length}</td><td class="num">${rate === null ? '-' : rate + '%'}</td><td class="num">${'★'.repeat(p.stars || 0) || '-'}</td></tr>`;
+      return `<tr><td>${stageNo(unit.id, st.id)} ${esc(st.name)}</td><td class="num">${p.tries || 0}</td><td class="num">${a.length}</td><td class="num">${rate === null ? '-' : rate + '%'}</td><td class="num">${'★'.repeat(p.stars || 0) || '-'}</td></tr>`;
     }).join('');
     const wrongs = att.filter((x) => !x.ok || x.hint > 0).slice(-8).reverse().map((x) => {
       const d = new Date(x.at);
-      const u = unitById(String(x.stage).slice(0, 2));
-      const st = u.stages.find((y) => y.id === String(x.stage).slice(2));
-      return `<li>${esc(u.title)} · ${esc(st ? st.name : x.stage)} <span class="muted">(${esc(x.q)}) · 힌트 ${x.hint}단계 · ${d.getMonth() + 1}/${d.getDate()}</span></li>`;
+      const k = splitStageKey(x.stage);
+      const u = unitById(k.unitId);
+      const st = u.stages.find((y) => y.id === k.stageId);
+      return `<li>${esc(levelOfUnit(u.id).name)} ${esc(u.title)} · ${esc(st ? st.name : x.stage)} <span class="muted">(${esc(x.q)}) · 힌트 ${x.hint}단계 · ${d.getMonth() + 1}/${d.getDate()}</span></li>`;
     }).join('');
     return `<div class="row stat-tabs">${tabs}<b>${esc(unit.title)}</b></div>
       <table class="stats"><thead><tr><th>스테이지</th><th>판</th><th>문제</th><th>바로 정답</th><th>별</th></tr></thead><tbody>${rows}</tbody></table>
@@ -47,8 +48,17 @@ export function render(root) {
 
   function unitsHTML() {
     const u = store.state.settings.units || {};
-    return DATA.units.units.map((unit, i) => `<label class="set-row unit-row"><span><b>${i + 1}. ${esc(unit.title)}</b> <small class="muted">${esc(unit.line)}</small></span>
-      <input type="checkbox" data-unit="${unit.id}" ${unit.id === 'u1' || u[unit.id] ? 'checked' : ''} ${unit.id === 'u1' ? 'disabled' : ''}></label>`).join('');
+    const lv = currentLevel();
+    return lv.units.map((id, i) => {
+      const unit = unitById(id), first = i === 0;
+      return `<label class="set-row unit-row"><span><b>${i + 1}. ${esc(unit.title)}</b> <small class="muted">${esc(unit.line)} · ${esc(unit.seed || '')}</small></span>
+      <input type="checkbox" data-unit="${id}" ${first || u[id] ? 'checked' : ''} ${first ? 'disabled' : ''}></label>`;
+    }).join('');
+  }
+
+  function levelHTML() {
+    const cur = currentLevel().id;
+    return `<div class="level-pick">${levels().map((l) => `<button class="btn small-btn${l.id === cur ? ' btn-sun' : ''}" data-level="${l.id}">${esc(l.name)}</button>`).join('')}</div>`;
   }
 
   function mainView() {
@@ -64,22 +74,40 @@ export function render(root) {
       <div class="card stack">
         <h2>설정</h2>
         <label class="set-row"><span>소리</span><input type="checkbox" id="sound" ${st.sound !== false ? 'checked' : ''}></label>
+        <label class="set-row"><span>3D 숲섬<br><small class="muted">기기가 느리면 끄세요. 끄면 2D 그림으로 보여요</small></span><input type="checkbox" id="use3d" ${st.use3d !== false ? 'checked' : ''}></label>
         <label class="set-row"><span>하루 한도 켜기</span><input type="checkbox" id="limitOn" ${st.limitOn ? 'checked' : ''}></label>
         <div class="set-row"><span>하루 공부 시간</span><span class="stepper"><button class="btn small-btn" data-step="playMin:-5">-</button><b>${st.playMin}분</b><button class="btn small-btn" data-step="playMin:5">+</button></span></div>
         <div class="set-row"><span>하루 알 뽑기</span><span class="stepper"><button class="btn small-btn" data-step="drawMax:-1">-</button><b>${st.drawMax}번</b><button class="btn small-btn" data-step="drawMax:1">+</button></span></div>
         <p class="muted">오늘: 공부 ${Math.round(d.playMs / 60000)}분 · 알 뽑기 ${d.draws}번 (한도는 꺼져 있으면 적용 안 돼요)</p>
         <div class="set-row"><span>새 비밀번호</span><span class="row"><input id="newPin" inputmode="numeric" maxlength="4" pattern="[0-9]*" placeholder="4자리"><button class="btn small-btn" id="savePin">바꾸기</button></span></div>
-        <h2>단원 열기</h2>
-        <p class="muted">켠 단원만 아이의 공부 숲길에 열려요. 1단원은 항상 열려 있어요.</p>
+        <h2>학년(나이)</h2>
+        <p class="muted">고른 학년의 단원이 공부 숲길에 나와요. 6세부터 중3까지, 노선(수 감각·변화·넓이·관계·도형·확률)이 이어져 미적분까지 닿아요.</p>
+        ${levelHTML()}
+        <h2>단원 열기 <small class="muted">${esc(currentLevel().name)}</small></h2>
+        <p class="muted">켠 단원만 아이의 공부 숲길에 열려요. 학년마다 첫 단원은 항상 열려 있어요.</p>
         ${unitsHTML()}
+        <button class="btn small-btn" id="openLevel">이 학년 단원 모두 열기</button>
         <label class="set-row"><span>모든 스테이지 바로 열기<br><small class="muted">끄면 앞 스테이지에서 별을 받아야 다음이 열려요</small></span><input type="checkbox" id="openStages" ${st.openStages ? 'checked' : ''}></label>
         <h2>계정</h2>${acct}
         <button class="btn" id="reset">기록 모두 지우기</button>
       </div>
       <div class="card" id="statCard"><h2>학습 기록</h2><div id="stats">${statsHTML()}</div></div>
     </div>`;
+    body.querySelector('#use3d').addEventListener('change', (e) => { update({ 'settings/use3d': e.target.checked }); toast(e.target.checked ? '3D를 켰어요' : '3D를 껐어요(2D 그림)'); });
     body.querySelector('#sound').addEventListener('change', (e) => { update({ 'settings/sound': e.target.checked }); setEnabled(e.target.checked); });
     body.querySelectorAll('[data-unit]').forEach((c) => c.addEventListener('change', () => { update({ [`settings/units/${c.dataset.unit}`]: c.checked }); toast(c.checked ? '단원을 열었어요' : '단원을 닫았어요'); }));
+    body.querySelectorAll('[data-level]').forEach((b) => b.addEventListener('click', () => {
+      update({ 'settings/level': b.dataset.level });
+      const lv = currentLevel();
+      statUnit = lv.units[0];
+      toast(`${lv.name} 과정으로 바꿨어요`);
+      mainView();
+    }));
+    body.querySelector('#openLevel').addEventListener('click', () => {
+      const p = {};
+      currentLevel().units.forEach((id) => { p[`settings/units/${id}`] = true; });
+      update(p); toast('이 학년 단원을 모두 열었어요'); mainView();
+    });
     body.querySelector('#openStages').addEventListener('change', (e) => update({ 'settings/openStages': e.target.checked }));
     body.querySelector('#statCard').addEventListener('click', (e) => { const b = e.target.closest('[data-stat]'); if (b) { statUnit = b.dataset.stat; body.querySelector('#stats').innerHTML = statsHTML(); } });
     body.querySelector('#limitOn').addEventListener('change', (e) => update({ 'settings/limitOn': e.target.checked }));

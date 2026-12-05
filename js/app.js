@@ -12,8 +12,9 @@ import * as dex from './screens/dex.js';
 import * as room from './screens/room.js';
 import * as parent from './screens/parent.js';
 import * as sleep from './screens/sleep.js';
+import * as road from './screens/road.js';
 
-const views = { start, village, map, play, reward, hatch, dex, room, parent, sleep };
+const views = { start, village, map, play, reward, hatch, dex, room, parent, sleep, road };
 for (const [name, v] of Object.entries(views)) register(name, v);
 
 async function boot() {

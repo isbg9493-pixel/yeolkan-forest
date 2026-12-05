@@ -1,4 +1,6 @@
 // 알 부화 나무: 열매를 하나씩 10칸에 넣어야 돌아간다(뽑기 자체가 10 만들기 연습)
+// 3D가 되면 '알 부화 기계'(유리 돔 속 알이 굴러다님): 10칸 채우기 → 손잡이 → 알이 굴러 나옴 → 톡톡 세 번 → 친구 등장
+// 결과는 손잡이를 돌리는 순간 pending 에 먼저 저장(새로고침해도 같은 친구)
 import { el, icon, esc, homeButton, wireGo, $$ } from '../ui.js';
 import { friendSVG, friendName } from '../parts/friend.js';
 import { store, berry } from '../store.js';
@@ -7,6 +9,7 @@ import { commitDraw, applyDraw, DRAW_COST } from '../game.js';
 import { speak, sfx, NUM_WORDS } from '../sound.js';
 import { go } from '../router.js';
 import { burst, raysHTML } from '../parts/effects.js';
+import { getWorld, worldNow, showWorld, want3D } from '../three/index.js';
 
 const TREE = `<svg aria-hidden="true" class="tree" viewBox="0 0 420 260" width="380" height="235">
 <circle cx="210" cy="120" r="118" fill="#5FB36A" stroke="#4A3B32" stroke-width="4"/>
@@ -30,9 +33,21 @@ export function render(root, { resume = false } = {}) {
   const timers = [];
   const later = (fn, ms) => timers.push(setTimeout(fn, ms));
 
-  const s = el(`<section class="screen hatch">
+  let w = worldNow();
+  if (!w && want3D()) {
+    // 3D를 처음 불러오는 중: 잠깐 기다렸다가 다시 그린다(못 불러오면 2D)
+    const s0 = el('<section class="screen hatch center"><p class="big-line">알 부화 기계로 가는 중…</p></section>');
+    root.appendChild(s0);
+    let alive = true;
+    getWorld().then(() => { if (alive) go('hatch', { resume, _again: true }); });
+    return () => { alive = false; };
+  }
+  const three = !!w;
+
+  const s = el(`<section class="screen hatch${three ? ' three' : ''}">
+<button class="world-tap" id="worldTap" aria-label="알 부화 기계" tabindex="-1" ${three ? '' : 'hidden'}></button>
 <svg class="scene" aria-hidden="true" viewBox="0 0 1180 820" preserveAspectRatio="xMidYMax slice"><path d="M0 720 Q400 680 800 720 T1180 712 V820 H0Z" fill="#8FD694"/></svg>
-<header class="topbar">${homeButton()}<h1>알 부화 나무</h1><span class="pill" id="basketPill">${icon.berry()}<span id="basketN">${berry()}</span></span></header>
+<header class="topbar">${homeButton()}<h1>${three ? '알 부화 기계' : '알 부화 나무'}</h1><span class="pill" id="basketPill">${icon.berry()}<span id="basketN">${berry()}</span></span></header>
 <div class="hatch-main" id="main"></div>
 </section>`);
   root.appendChild(s);
@@ -43,15 +58,16 @@ export function render(root, { resume = false } = {}) {
     const b = berry();
     if (b < DRAW_COST) {
       const need = DRAW_COST - b;
-      main.innerHTML = `<div class="hatch-col">${TREE}
+      if (three) w.setLamps(b);
+      main.innerHTML = `<div class="hatch-col${three ? ' hatch3d-panel' : ''}"><div class="hide3d">${TREE}</div>
         <div class="bubble">열매가 ${b}개 있어. 10개가 되려면 <span class="em">${need}개</span> 더!</div>
         <div class="slots" aria-hidden="true">${slotsHTML(b)}</div>
         <button class="btn btn-primary" data-go="map">열매 모으러 가기</button></div>`;
       speak(`열매가 ${NUM_WORDS[b] || b}개 있어. 열 개가 되려면 ${NUM_WORDS[need]}개 더 있어야 해.`);
       return;
     }
-    main.innerHTML = `<div class="hatch-grid">
-      <div class="hatch-col">${TREE}
+    main.innerHTML = `<div class="hatch-grid${three ? ' hatch3d-panel' : ''}">
+      <div class="hatch-col"><div class="hide3d">${TREE}</div>
         <div class="slots" id="slots">${slotsHTML(placed)}</div>
         <p class="big-line" id="line"></p></div>
       <div class="hatch-side">
@@ -71,7 +87,7 @@ export function render(root, { resume = false } = {}) {
     s.querySelector('#lever').addEventListener('click', () => {
       if (placed !== DRAW_COST) return;
       commitDraw(DATA.friends);
-      viewShake();
+      if (three) view3DPull(); else viewShake();
     });
     speak('바구니를 눌러서 열매 열 개를 넣어 봐.');
   }
@@ -95,6 +111,63 @@ export function render(root, { resume = false } = {}) {
     lever.disabled = left !== 0;
     lever.textContent = left === 0 ? '돌려라!' : '10칸이 차면 돌려요';
     if (left === 0) speak('꽉 찼다! 열이야!');
+    if (three) w.setLamps(placed);
+  }
+
+  // ---------- 3D: 손잡이 → 알 → 톡톡 ----------
+  let pulling = false;
+  async function view3DPull() {
+    if (pulling) return;
+    pulling = true;
+    s.querySelector('#basketN').textContent = berry();
+    w.setLamps(10);
+    main.innerHTML = `<div class="hatch3d-panel"><div class="bubble big-line">손잡이가 빙글빙글…</div></div>`;
+    speak('손잡이가 빙글빙글 돌아가!');
+    sfx.pop();
+    const id = store.state.pending && store.state.pending.draw && store.state.pending.draw.result;
+    if (!id) { go('village'); return; }
+    await w.pull(id);
+    if (!alive) return;
+    w.setLamps(0);
+    main.innerHTML = `<div class="hatch3d-panel"><div class="bubble big-line" id="eggLine">알이 나왔어! 톡톡 세 번 두드려 봐.</div>
+      <button class="btn btn-primary egg-tap" id="tapEgg">톡! 두드리기</button></div>`;
+    speak('알이 나왔어! 톡톡 세 번 두드려 봐.');
+    s.querySelector('#tapEgg').addEventListener('click', tapEgg);
+  }
+  let tapping = false;
+  async function tapEgg() {
+    if (tapping) return;
+    tapping = true;
+    const r = await w.tapEgg();
+    tapping = false;
+    if (!alive) return;
+    if (r === 'crack1' || r === 'crack2') {
+      sfx.crack();
+      const n = r === 'crack1' ? 1 : 2;
+      s.querySelector('#eggLine').textContent = n === 1 ? '톡! 한 번 더!' : '톡톡! 마지막 한 번!';
+      speak(n === 1 ? '하나!' : '둘!');
+      return;
+    }
+    if (r === 'open') { sfx.sparkle(); reveal3D(); }
+  }
+  function reveal3D() {
+    const r = applyDraw();
+    if (!r) { go('village'); return; }
+    const name = friendName(r.id, DATA.friends);
+    const combo = r.id[0] === 'c';
+    const num = combo ? 10 : Number(r.id[1]);
+    const mate = 10 - num;
+    main.innerHTML = `<div class="hatch3d-panel"><div class="card stack">
+      <h2 class="reveal-name">${r.isNew ? '새 친구! ' : ''}${esc(num)} ${esc(name)}</h2>
+      <div class="bubble">${r.isNew ? '' : '또 만났네! 경험치가 쑥 올랐어. '}${combo ? '' : `짝꿍 ${mate}이랑 만나면 10!`}</div>
+      <div class="row center">
+        <button class="btn" data-go="dex">도감 보기</button>
+        ${berry() >= DRAW_COST ? '<button class="btn btn-primary" id="again">한 번 더</button>' : '<button class="btn btn-primary" data-go="village">마을로</button>'}
+      </div></div></div>`;
+    burst(main.querySelector('.card'), 20);
+    speak(`${r.isNew ? '새 친구' : '또 만났네'}, ${NUM_WORDS[num] || num} ${name}!${combo ? '' : ` 짝꿍 ${NUM_WORDS[mate]}이랑 만나면 열이야.`}`);
+    const again = s.querySelector('#again');
+    if (again) again.addEventListener('click', () => go('hatch'));
   }
 
   function viewShake() {
@@ -129,8 +202,20 @@ export function render(root, { resume = false } = {}) {
     if (again) again.addEventListener('click', () => go('hatch'));
   }
 
-  if (resume || (store.state.pending && store.state.pending.draw)) viewShake();
+  let alive = true;
+  if (three) {
+    w.endGacha();
+    showWorld('hatch');
+    s.querySelector('#worldTap').addEventListener('click', (e) => {
+      const hit = w.pickAt(e.clientX, e.clientY);
+      if (!hit) return;
+      if (hit.type === 'egg') { tapEgg(); return; }
+      if (hit.type === 'machine' && !pulling) { w.shakeEggs(0.6); sfx.tap(); }
+    });
+  }
+  const pend = store.state.pending && store.state.pending.draw;
+  if (resume || pend) { if (three) view3DPull(); else viewShake(); }
   else viewFill();
 
-  return () => timers.forEach(clearTimeout);
+  return () => { alive = false; timers.forEach(clearTimeout); if (three) w.endGacha(); };
 }

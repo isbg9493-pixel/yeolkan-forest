@@ -291,3 +291,79 @@ button.tf-cell { cursor: pointer; }
 .egg-stage { overflow: hidden; width: min(460px, 92vw); height: 300px; border-radius: 48px; }
 .egg-stage .rays { width: 380px; height: 380px; opacity: .75; }
 .reveal-name { position: relative; z-index: 2; }
+
+/* ===== 학년 과정(초1~중3) 문제 그림 ===== */
+.level-pill { display: inline-block; font-size: 20px; background: var(--sun); border-radius: 999px; padding: 2px 14px; vertical-align: middle; margin-left: 6px; }
+.unit-head .seed { font-size: var(--fs-small); color: var(--ink-soft); background: var(--peach); border-radius: 999px; padding: 4px 12px; }
+.numcard.wide { width: auto; min-width: 140px; padding: 0 18px; font-size: clamp(26px, 3vw, 36px); white-space: nowrap; }
+.frac { display: inline-flex; flex-direction: column; align-items: center; line-height: 1; vertical-align: middle; margin: 0 2px; }
+.frac b { font-weight: inherit; border-bottom: 3px solid currentColor; padding: 0 6px 2px; }
+.frac i { font-style: normal; padding-top: 2px; }
+.numcard .frac { font-size: .8em; }
+.q-visual { flex-wrap: wrap; align-items: center; gap: 10px; }
+.q-visual .viz { max-width: min(92vw, 640px); height: auto; }
+.q-visual .viz.hundred { width: min(408px, 80vw); }
+.hint-note { flex-basis: 100%; margin-left: auto; margin-right: auto; background: var(--peach); border-radius: 18px; padding: 8px 16px; font-size: var(--fs-body); max-width: 640px; text-align: center; animation: screenIn .3s ease; }
+.qtable { border-collapse: separate; border-spacing: 0; background: var(--paper); border-radius: 18px; overflow: hidden; box-shadow: 0 4px 0 var(--muted); font-family: var(--font-title); font-size: clamp(20px, 2.4vw, 28px); }
+.qtable th, .qtable td { padding: 10px 16px; border-bottom: 2px solid var(--muted); border-right: 2px solid var(--muted); text-align: center; min-width: 54px; }
+.qtable th { background: var(--peach); }
+.qtable tr:last-child th, .qtable tr:last-child td { border-bottom: 0; }
+.qtable td.hl { background: var(--sun); }
+.family { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 220px; font-family: var(--font-title); font-size: 44px; text-align: center; }
+.family span { background: var(--paper); border-radius: 50%; width: 96px; height: 96px; display: grid; place-items: center; box-shadow: 0 4px 0 var(--muted); justify-self: center; }
+.family b { grid-column: 1 / 3; background: var(--sun); border-radius: 28px; padding: 10px; font-weight: normal; }
+.bigtext { font-family: var(--font-title); font-size: clamp(56px, 8vw, 96px); background: var(--paper); border-radius: 28px; padding: 8px 36px; box-shadow: 0 6px 0 var(--muted); }
+.dice { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.die { width: 72px; height: 72px; border-radius: 16px; background: var(--paper); box-shadow: 0 4px 0 var(--muted); display: grid; place-items: center; font-family: var(--font-title); font-size: 38px; }
+.die.on { background: var(--sun); }
+.arrow-r { font-size: 48px; margin: 0 12px; }
+.stack.center { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.row.center { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px; }
+.level-pick { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* ===== 미적분까지 가는 길 ===== */
+.road { overflow: hidden; }
+.road-lead { font-size: var(--fs-body); text-align: center; margin: 4px 16px 10px; }
+.road-wrap { overflow: auto; flex: 1; padding: 0 12px 12px; }
+.road-grid { display: grid; grid-template-columns: 110px repeat(var(--cols), 128px) 120px; gap: 6px; min-width: max-content; }
+.rd-corner { }
+.rd-lv { font-family: var(--font-title); font-size: 20px; text-align: center; background: var(--paper); border-radius: 14px; padding: 6px; position: sticky; top: 0; z-index: 1; }
+.rd-lv.now { background: var(--sun); }
+.rd-lv.goal { background: var(--ink); color: var(--paper); }
+.rd-line, .rd-goal { font-family: var(--font-title); font-size: 18px; color: var(--paper); border-radius: 16px; display: grid; place-items: center; text-align: center; padding: 6px; line-height: 1.15; }
+.rd-goal small { font-size: 13px; }
+.rd-cell { border-radius: 14px; display: flex; flex-direction: column; gap: 4px; padding: 4px; min-height: 64px; background: rgba(255,255,255,.35); }
+.rd-cell.now { background: rgba(255, 212, 92, .45); }
+.rd-unit { border: 0; border-radius: 12px; min-height: 52px; font-family: var(--font-title); font-size: 15px; color: var(--ink); background: var(--paper); border-left: 6px solid var(--lc); cursor: pointer; word-break: keep-all; padding: 4px 6px; }
+.rd-unit.done::after { content: ' ★'; color: var(--sun-dark); }
+.c-berry { --lc: var(--line-berry); } .c-sky { --lc: var(--line-sky); } .c-sun { --lc: var(--line-sun); }
+.c-leaf { --lc: var(--line-leaf); } .c-grape { --lc: var(--line-grape); } .c-teal { --lc: var(--line-teal); }
+.rd-line.c-berry, .rd-goal.c-berry { background: var(--line-berry); } .rd-line.c-sky, .rd-goal.c-sky { background: var(--line-sky); }
+.rd-line.c-sun, .rd-goal.c-sun { background: var(--line-sun); } .rd-line.c-leaf, .rd-goal.c-leaf { background: var(--line-leaf); }
+.rd-line.c-grape, .rd-goal.c-grape { background: var(--line-grape); } .rd-line.c-teal, .rd-goal.c-teal { background: var(--line-teal); }
+.road-tip { margin: 0 16px 14px; min-height: 64px; display: flex; align-items: center; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.rd-line { position: sticky; left: 0; z-index: 2; }
+.rd-corner { position: sticky; left: 0; z-index: 3; background: var(--bg); }
+
+/* ===== 3D 숲섬 ===== */
+#world { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; display: block; z-index: 0; touch-action: none; }
+#world[hidden] { display: none; }
+.world-on #app { position: relative; z-index: 1; }
+.world-on .screen.three { background: transparent; }
+.world-on .screen.three > .scene, .world-on .screen.three > .hills, .world-on .screen.three .hide3d { display: none !important; }
+.world-on .screen.three { pointer-events: none; }
+.world-on .screen.three > * { pointer-events: none; }
+.world-on .screen.three button, .world-on .screen.three .pe { pointer-events: auto; }
+.world-tap { position: fixed; inset: 0; z-index: 0; pointer-events: auto !important; background: transparent; border: 0; }
+.three .egg-tap { min-width: 220px; }
+.three .hatch3d-panel { margin-left: auto; width: min(420px, 100%); display: flex; flex-direction: column; gap: 14px; align-items: stretch; }
+.three .hatch3d-panel .slots { justify-content: center; }
+.three .hatch3d-panel .card, .three .hatch3d-panel .bubble { pointer-events: auto; }
+@media (max-aspect-ratio: 1/1) { .three .hatch3d-panel { margin: auto auto 0; } }
+.dex-thumb { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; display: block; }
+.tile .dex-thumb { max-width: 76px; }
+.tile.mini .dex-thumb { max-width: 56px; }
+.world-on .village-mid { justify-content: space-between; padding-bottom: 8px; }
+.world-on .village .partner { margin-top: auto; }
+.world-on .village .partner { display: none; }
+.world-on .three .big-line { background: rgba(255, 255, 255, .88); border-radius: 18px; padding: 6px 16px; }

@@ -1,85 +1,1475 @@
 {
-  "units": [
+ "questionsPerStage": 5,
+ "lines": [
+  "수 감각",
+  "변화",
+  "넓이",
+  "관계",
+  "도형",
+  "확률·논리"
+ ],
+ "levels": [
+  {
+   "id": "k6",
+   "name": "6세",
+   "units": [
+    "u1",
+    "u7",
+    "u8"
+   ]
+  },
+  {
+   "id": "k7",
+   "name": "7세",
+   "units": [
+    "u2",
+    "u3",
+    "u4"
+   ]
+  },
+  {
+   "id": "e1",
+   "name": "초1",
+   "units": [
+    "u5",
+    "e1a",
+    "e1b"
+   ]
+  },
+  {
+   "id": "e2",
+   "name": "초2",
+   "units": [
+    "u6",
+    "e2a",
+    "e2b"
+   ]
+  },
+  {
+   "id": "e3",
+   "name": "초3",
+   "units": [
+    "e3a",
+    "e3b",
+    "e3c"
+   ]
+  },
+  {
+   "id": "e4",
+   "name": "초4",
+   "units": [
+    "e4a",
+    "e4b",
+    "e4c"
+   ]
+  },
+  {
+   "id": "e5",
+   "name": "초5",
+   "units": [
+    "e5a",
+    "e5b",
+    "e5c"
+   ]
+  },
+  {
+   "id": "e6",
+   "name": "초6",
+   "units": [
+    "e6a",
+    "e6b",
+    "e6c"
+   ]
+  },
+  {
+   "id": "m1",
+   "name": "중1",
+   "units": [
+    "m1a",
+    "m1b",
+    "m1c"
+   ]
+  },
+  {
+   "id": "m2",
+   "name": "중2",
+   "units": [
+    "m2a",
+    "m2b",
+    "m2c"
+   ]
+  },
+  {
+   "id": "m3",
+   "name": "중3",
+   "units": [
+    "m3a",
+    "m3b",
+    "m3c"
+   ]
+  }
+ ],
+ "units": [
+  {
+   "id": "u1",
+   "title": "10 만들기",
+   "line": "수 감각",
+   "color": "berry",
+   "stages": [
     {
-      "id": "u1", "title": "10 만들기", "line": "수 감각", "color": "berry",
-      "stages": [
-        { "id": "s1", "name": "없어요, 하나 있어요", "types": ["zeroOne"] },
-        { "id": "s2", "name": "열 칸 둥지 채우기", "types": ["fill"], "min": 3, "max": 9 },
-        { "id": "s3", "name": "짝꿍 찾기", "types": ["pair"] },
-        { "id": "s4", "name": "반짝 3초", "types": ["flash"], "min": 5, "max": 9, "showMs": 3000 },
-        { "id": "s5", "name": "열매 도전", "types": ["fill", "pair", "flash"], "min": 2, "max": 9, "showMs": 2500 }
-      ]
+     "id": "s1",
+     "name": "없어요, 하나 있어요",
+     "types": [
+      "zeroOne"
+     ]
     },
     {
-      "id": "u2", "title": "10 묶음과 자리", "line": "수 감각", "color": "berry",
-      "stages": [
-        { "id": "s1", "name": "상자 보고 읽기", "types": ["bundleRead"], "max": 3 },
-        { "id": "s2", "name": "알 상자 만들기", "types": ["bundleBuild"], "max": 3 },
-        { "id": "s3", "name": "빈자리 0", "types": ["zeroPlace"] },
-        { "id": "s4", "name": "누가 더 많을까", "types": ["compare"] },
-        { "id": "s5", "name": "묶음 도전", "types": ["bundleRead", "bundleBuild", "zeroPlace", "compare"], "max": 4 }
-      ]
+     "id": "s2",
+     "name": "열 칸 둥지 채우기",
+     "types": [
+      "fill"
+     ],
+     "min": 3,
+     "max": 9
     },
     {
-      "id": "u3", "title": "더하기는 변화", "line": "변화", "color": "sky",
-      "stages": [
-        { "id": "s1", "name": "수직선 깡충", "types": ["jump"] },
-        { "id": "s2", "name": "10 하고 더", "types": ["tenPlus"] },
-        { "id": "s3", "name": "10 먼저 채우기", "types": ["make10add"] },
-        { "id": "s4", "name": "9는 10 빼기 1", "types": ["nineAdd"] },
-        { "id": "s5", "name": "더하기 도전", "types": ["jump", "tenPlus", "make10add", "nineAdd"] }
-      ]
+     "id": "s3",
+     "name": "짝꿍 찾기",
+     "types": [
+      "pair"
+     ]
     },
     {
-      "id": "u4", "title": "빼기는 차이", "line": "변화", "color": "sky",
-      "stages": [
-        { "id": "s1", "name": "꺼내고 남은 것", "types": ["takeAway"] },
-        { "id": "s2", "name": "몇 칸 떨어졌나", "types": ["gap"] },
-        { "id": "s3", "name": "10까지 내려가기", "types": ["backTo10"] },
-        { "id": "s4", "name": "몇 개 더 많아", "types": ["diffCompare"] },
-        { "id": "s5", "name": "빼기 도전", "types": ["takeAway", "gap", "backTo10", "diffCompare"] }
-      ]
+     "id": "s4",
+     "name": "반짝 3초",
+     "types": [
+      "flash"
+     ],
+     "min": 5,
+     "max": 9,
+     "showMs": 3000
     },
     {
-      "id": "u5", "title": "묶어 세기", "line": "넓이", "color": "sun",
-      "stages": [
-        { "id": "s1", "name": "줄 세기", "types": ["rows"] },
-        { "id": "s2", "name": "뛰어 세기", "types": ["skip"] },
-        { "id": "s3", "name": "짝 지어 세기", "types": ["pairsCount"] },
-        { "id": "s4", "name": "돌려도 같아", "types": ["rectSame"] },
-        { "id": "s5", "name": "묶음 세기 도전", "types": ["rows", "skip", "pairsCount", "rectSame"] }
-      ]
-    },
-    {
-      "id": "u6", "title": "똑같이 나누기", "line": "관계", "color": "leaf",
-      "stages": [
-        { "id": "s1", "name": "나눠 주기", "types": ["share"] },
-        { "id": "s2", "name": "반으로 나누기", "types": ["half"] },
-        { "id": "s3", "name": "평평하게 맞추기", "types": ["levelUp"] },
-        { "id": "s4", "name": "몇 묶음일까", "types": ["groupsOf"] },
-        { "id": "s5", "name": "나누기 도전", "types": ["share", "half", "levelUp", "groupsOf"] }
-      ]
-    },
-    {
-      "id": "u7", "title": "모양과 칸", "line": "도형", "color": "grape",
-      "stages": [
-        { "id": "s1", "name": "칸 세기", "types": ["countSquares"] },
-        { "id": "s2", "name": "어느 쪽이 넓을까", "types": ["sameArea"] },
-        { "id": "s3", "name": "옮겨도 같아", "types": ["slide"] },
-        { "id": "s4", "name": "네모 칸 세기", "types": ["rectCount"] },
-        { "id": "s5", "name": "모양 도전", "types": ["countSquares", "sameArea", "slide", "rectCount"] }
-      ]
-    },
-    {
-      "id": "u8", "title": "빠짐없이 세기", "line": "확률·논리", "color": "teal",
-      "stages": [
-        { "id": "s1", "name": "옷 입히기", "types": ["outfits"] },
-        { "id": "s2", "name": "줄 서기", "types": ["orders"] },
-        { "id": "s3", "name": "어느 상자에 있을까", "types": ["whereIs"] },
-        { "id": "s4", "name": "둘씩 짝 짓기", "types": ["pairsPick"] },
-        { "id": "s5", "name": "생각 도전", "types": ["outfits", "orders", "whereIs", "pairsPick"] }
-      ]
+     "id": "s5",
+     "name": "열매 도전",
+     "types": [
+      "fill",
+      "pair",
+      "flash"
+     ],
+     "min": 2,
+     "max": 9,
+     "showMs": 2500
     }
-  ],
-  "questionsPerStage": 5
+   ],
+   "seed": "10 만들기: 모든 계산의 기초"
+  },
+  {
+   "id": "u2",
+   "title": "10 묶음과 자리",
+   "line": "수 감각",
+   "color": "berry",
+   "stages": [
+    {
+     "id": "s1",
+     "name": "상자 보고 읽기",
+     "types": [
+      "bundleRead"
+     ],
+     "max": 3
+    },
+    {
+     "id": "s2",
+     "name": "알 상자 만들기",
+     "types": [
+      "bundleBuild"
+     ],
+     "max": 3
+    },
+    {
+     "id": "s3",
+     "name": "빈자리 0",
+     "types": [
+      "zeroPlace"
+     ]
+    },
+    {
+     "id": "s4",
+     "name": "누가 더 많을까",
+     "types": [
+      "compare"
+     ]
+    },
+    {
+     "id": "s5",
+     "name": "묶음 도전",
+     "types": [
+      "bundleRead",
+      "bundleBuild",
+      "zeroPlace",
+      "compare"
+     ],
+     "max": 4
+    }
+   ],
+   "seed": "10 묶음: 자리값"
+  },
+  {
+   "id": "u3",
+   "title": "더하기는 변화",
+   "line": "변화",
+   "color": "sky",
+   "stages": [
+    {
+     "id": "s1",
+     "name": "수직선 깡충",
+     "types": [
+      "jump"
+     ]
+    },
+    {
+     "id": "s2",
+     "name": "10 하고 더",
+     "types": [
+      "tenPlus"
+     ]
+    },
+    {
+     "id": "s3",
+     "name": "10 먼저 채우기",
+     "types": [
+      "make10add"
+     ]
+    },
+    {
+     "id": "s4",
+     "name": "9는 10 빼기 1",
+     "types": [
+      "nineAdd"
+     ]
+    },
+    {
+     "id": "s5",
+     "name": "더하기 도전",
+     "types": [
+      "jump",
+      "tenPlus",
+      "make10add",
+      "nineAdd"
+     ]
+    }
+   ],
+   "seed": "더하기는 변화: 변화량"
+  },
+  {
+   "id": "u4",
+   "title": "빼기는 차이",
+   "line": "변화",
+   "color": "sky",
+   "stages": [
+    {
+     "id": "s1",
+     "name": "꺼내고 남은 것",
+     "types": [
+      "takeAway"
+     ]
+    },
+    {
+     "id": "s2",
+     "name": "몇 칸 떨어졌나",
+     "types": [
+      "gap"
+     ]
+    },
+    {
+     "id": "s3",
+     "name": "10까지 내려가기",
+     "types": [
+      "backTo10"
+     ]
+    },
+    {
+     "id": "s4",
+     "name": "몇 개 더 많아",
+     "types": [
+      "diffCompare"
+     ]
+    },
+    {
+     "id": "s5",
+     "name": "빼기 도전",
+     "types": [
+      "takeAway",
+      "gap",
+      "backTo10",
+      "diffCompare"
+     ]
+    }
+   ],
+   "seed": "빼기는 차이: 변화량과 거리"
+  },
+  {
+   "id": "u5",
+   "title": "묶어 세기",
+   "line": "넓이",
+   "color": "sun",
+   "stages": [
+    {
+     "id": "s1",
+     "name": "줄 세기",
+     "types": [
+      "rows"
+     ]
+    },
+    {
+     "id": "s2",
+     "name": "뛰어 세기",
+     "types": [
+      "skip"
+     ]
+    },
+    {
+     "id": "s3",
+     "name": "짝 지어 세기",
+     "types": [
+      "pairsCount"
+     ]
+    },
+    {
+     "id": "s4",
+     "name": "돌려도 같아",
+     "types": [
+      "rectSame"
+     ]
+    },
+    {
+     "id": "s5",
+     "name": "묶음 세기 도전",
+     "types": [
+      "rows",
+      "skip",
+      "pairsCount",
+      "rectSame"
+     ]
+    }
+   ],
+   "seed": "묶어 세기: 곱셈과 넓이"
+  },
+  {
+   "id": "u6",
+   "title": "똑같이 나누기",
+   "line": "관계",
+   "color": "leaf",
+   "stages": [
+    {
+     "id": "s1",
+     "name": "나눠 주기",
+     "types": [
+      "share"
+     ]
+    },
+    {
+     "id": "s2",
+     "name": "반으로 나누기",
+     "types": [
+      "half"
+     ]
+    },
+    {
+     "id": "s3",
+     "name": "평평하게 맞추기",
+     "types": [
+      "levelUp"
+     ]
+    },
+    {
+     "id": "s4",
+     "name": "몇 묶음일까",
+     "types": [
+      "groupsOf"
+     ]
+    },
+    {
+     "id": "s5",
+     "name": "나누기 도전",
+     "types": [
+      "share",
+      "half",
+      "levelUp",
+      "groupsOf"
+     ]
+    }
+   ],
+   "seed": "똑같이 나누기: 나눗셈과 비율"
+  },
+  {
+   "id": "u7",
+   "title": "모양과 칸",
+   "line": "도형",
+   "color": "grape",
+   "stages": [
+    {
+     "id": "s1",
+     "name": "칸 세기",
+     "types": [
+      "countSquares"
+     ]
+    },
+    {
+     "id": "s2",
+     "name": "어느 쪽이 넓을까",
+     "types": [
+      "sameArea"
+     ]
+    },
+    {
+     "id": "s3",
+     "name": "옮겨도 같아",
+     "types": [
+      "slide"
+     ]
+    },
+    {
+     "id": "s4",
+     "name": "네모 칸 세기",
+     "types": [
+      "rectCount"
+     ]
+    },
+    {
+     "id": "s5",
+     "name": "모양 도전",
+     "types": [
+      "countSquares",
+      "sameArea",
+      "slide",
+      "rectCount"
+     ]
+    }
+   ],
+   "seed": "모양과 칸: 넓이 세기"
+  },
+  {
+   "id": "u8",
+   "title": "빠짐없이 세기",
+   "line": "확률·논리",
+   "color": "teal",
+   "stages": [
+    {
+     "id": "s1",
+     "name": "옷 입히기",
+     "types": [
+      "outfits"
+     ]
+    },
+    {
+     "id": "s2",
+     "name": "줄 서기",
+     "types": [
+      "orders"
+     ]
+    },
+    {
+     "id": "s3",
+     "name": "어느 상자에 있을까",
+     "types": [
+      "whereIs"
+     ]
+    },
+    {
+     "id": "s4",
+     "name": "둘씩 짝 짓기",
+     "types": [
+      "pairsPick"
+     ]
+    },
+    {
+     "id": "s5",
+     "name": "생각 도전",
+     "types": [
+      "outfits",
+      "orders",
+      "whereIs",
+      "pairsPick"
+     ]
+    }
+   ],
+   "seed": "빠짐없이 세기: 경우의 수"
+  },
+  {
+   "id": "e1a",
+   "title": "백 칸 판",
+   "line": "수 감각",
+   "color": "berry",
+   "seed": "수의 자리: 10배씩 커지는 자리값",
+   "stages": [
+    {
+     "id": "s1",
+     "name": "몇십 몇",
+     "types": [
+      "tensOnes"
+     ]
+    },
+    {
+     "id": "s2",
+     "name": "오른쪽 +1, 아래 +10",
+     "types": [
+      "hundredMove"
+     ]
+    },
+    {
+     "id": "s3",
+     "name": "백 칸 도전",
+     "types": [
+      "tensOnes",
+      "hundredMove"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e1b",
+   "title": "거꾸로 생각",
+   "line": "관계",
+   "color": "leaf",
+   "seed": "더하기↔빼기: 나중에 방정식과 역함수",
+   "stages": [
+    {
+     "id": "s1",
+     "name": "□ 찾기",
+     "types": [
+      "missingAdd"
+     ]
+    },
+    {
+     "id": "s2",
+     "name": "세 수 가족",
+     "types": [
+      "factFamily"
+     ]
+    },
+    {
+     "id": "s3",
+     "name": "처음은 몇 개?",
+     "types": [
+      "backFind"
+     ]
+    },
+    {
+     "id": "s4",
+     "name": "거꾸로 도전",
+     "types": [
+      "missingAdd",
+      "factFamily",
+      "backFind"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e2a",
+   "title": "곱셈은 직사각형",
+   "line": "넓이",
+   "color": "sun",
+   "seed": "넓이로 곱하기: 적분(넓이 쌓기)의 시작",
+   "stages": [
+    {
+     "id": "s1",
+     "name": "칸 세기",
+     "types": [
+      "arrayMul"
+     ]
+    },
+    {
+     "id": "s2",
+     "name": "돌려도 같아",
+     "types": [
+      "commute"
+     ]
+    },
+    {
+     "id": "s3",
+     "name": "한 줄 더 붙이면",
+     "types": [
+      "areaGrow"
+     ]
+    },
+    {
+     "id": "s4",
+     "name": "직사각형 도전",
+     "types": [
+      "arrayMul",
+      "commute",
+      "areaGrow"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e2b",
+   "title": "규칙 따라 늘어요",
+   "line": "변화",
+   "color": "sky",
+   "seed": "일정하게 변하기: 일차함수·기울기의 씨앗",
+   "stages": [
+    {
+     "id": "s1",
+     "name": "다음 수",
+     "types": [
+      "nextInPattern"
+     ]
+    },
+    {
+     "id": "s2",
+     "name": "몇씩 늘까",
+     "types": [
+      "growBy"
+     ]
+    },
+    {
+     "id": "s3",
+     "name": "10째는?",
+     "types": [
+      "nthTerm"
+     ]
+    },
+    {
+     "id": "s4",
+     "name": "규칙 도전",
+     "types": [
+      "nextInPattern",
+      "growBy",
+      "nthTerm"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e3a",
+   "title": "곱셈·나눗셈은 짝",
+   "line": "관계",
+   "color": "leaf",
+   "seed": "거꾸로 가는 연산: 역연산",
+   "stages": [
+    {
+     "id": "s1",
+     "name": "똑같이 나누기",
+     "types": [
+      "divShare"
+     ]
+    },
+    {
+     "id": "s2",
+     "name": "몇 묶음",
+     "types": [
+      "divGroups"
+     ]
+    },
+    {
+     "id": "s3",
+     "name": "짝 찾기",
+     "types": [
+      "mulDivPair"
+     ]
+    },
+    {
+     "id": "s4",
+     "name": "짝 도전",
+     "types": [
+      "divShare",
+      "divGroups",
+      "mulDivPair"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e3b",
+   "title": "분수는 나눈 조각",
+   "line": "수 감각",
+   "color": "berry",
+   "seed": "잘게 나누기: 극한의 감각",
+   "stages": [
+    {
+     "id": "s1",
+     "name": "칠한 부분",
+     "types": [
+      "fracName"
+     ]
+    },
+    {
+     "id": "s2",
+     "name": "몇 개의 몇 분의",
+     "types": [
+      "fracOfSet"
+     ]
+    },
+    {
+     "id": "s3",
+     "name": "어느 조각이 클까",
+     "types": [
+      "fracCompare"
+     ]
+    },
+    {
+     "id": "s4",
+     "name": "분수 도전",
+     "types": [
+      "fracName",
+      "fracOfSet",
+      "fracCompare"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e3c",
+   "title": "1분에 얼마씩",
+   "line": "변화",
+   "color": "sky",
+   "seed": "빠르기 = 변화율: 미분의 뜻",
+   "stages": [
+    {
+     "id": "s1",
+     "name": "몇 분이면",
+     "types": [
+      "rateTable"
+     ]
+    },
+    {
+     "id": "s2",
+     "name": "1분에 몇 m",
+     "types": [
+      "rateFind"
+     ]
+    },
+    {
+     "id": "s3",
+     "name": "몇 분 걸려",
+     "types": [
+      "rateTime"
+     ]
+    },
+    {
+     "id": "s4",
+     "name": "빠르기 도전",
+     "types": [
+      "rateTable",
+      "rateFind",
+      "rateTime"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e4a",
+   "title": "큰 수와 10배",
+   "line": "수 감각",
+   "color": "berry",
+   "seed": "자리값과 어림: 근삿값",
+   "stages": [
+    {
+     "id": "s1",
+     "name": "10배·100배",
+     "types": [
+      "times10"
+     ]
+    },
+    {
+     "id": "s2",
+     "name": "만 읽기",
+     "types": [
+      "placeValue"
+     ]
+    },
+    {
+     "id": "s3",
+     "name": "어림하기",
+     "types": [
+      "roundTo"
+     ]
+    },
+    {
+     "id": "s4",
+     "name": "큰 수 도전",
+     "types": [
+      "times10",
+      "placeValue",
+      "roundTo"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e4b",
+   "title": "각도",
+   "line": "도형",
+   "color": "grape",
+   "seed": "도형의 측정: 기울기와 각",
+   "stages": [
+    {
+     "id": "s1",
+     "name": "몇 도쯤",
+     "types": [
+      "angleEst"
+     ]
+    },
+    {
+     "id": "s2",
+     "name": "일직선 180°",
+     "types": [
+      "straightAngle"
+     ]
+    },
+    {
+     "id": "s3",
+     "name": "삼각형 세 각",
+     "types": [
+      "triAngle"
+     ]
+    },
+    {
+     "id": "s4",
+     "name": "각도 도전",
+     "types": [
+      "angleEst",
+      "straightAngle",
+      "triAngle"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e4c",
+   "title": "꺾은선 그래프",
+   "line": "변화",
+   "color": "sky",
+   "seed": "가파를수록 빨리 변한다: 미분의 그림",
+   "stages": [
+    {
+     "id": "s1",
+     "name": "읽기",
+     "types": [
+      "chartRead"
+     ]
+    },
+    {
+     "id": "s2",
+     "name": "얼마나 변했나",
+     "types": [
+      "chartChange"
+     ]
+    },
+    {
+     "id": "s3",
+     "name": "가장 가파른 곳",
+     "types": [
+      "chartSteep"
+     ]
+    },
+    {
+     "id": "s4",
+     "name": "그래프 도전",
+     "types": [
+      "chartRead",
+      "chartChange",
+      "chartSteep"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e5a",
+   "title": "넓이는 자르고 옮기기",
+   "line": "넓이",
+   "color": "sun",
+   "seed": "자르고 붙여 넓이 구하기: 적분의 방법",
+   "stages": [
+    {
+     "id": "s1",
+     "name": "직사각형",
+     "types": [
+      "rectArea"
+     ]
+    },
+    {
+     "id": "s2",
+     "name": "평행사변형",
+     "types": [
+      "paraArea"
+     ]
+    },
+    {
+     "id": "s3",
+     "name": "삼각형",
+     "types": [
+      "triArea"
+     ]
+    },
+    {
+     "id": "s4",
+     "name": "넓이 도전",
+     "types": [
+      "rectArea",
+      "paraArea",
+      "triArea"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e5b",
+   "title": "약수와 배수",
+   "line": "관계",
+   "color": "leaf",
+   "seed": "수의 구조",
+   "stages": [
+    {
+     "id": "s1",
+     "name": "나누어떨어지는 수",
+     "types": [
+      "factors"
+     ]
+    },
+    {
+     "id": "s2",
+     "name": "최대공약수",
+     "types": [
+      "gcd"
+     ]
+    },
+    {
+     "id": "s3",
+     "name": "최소공배수",
+     "types": [
+      "lcm"
+     ]
+    },
+    {
+     "id": "s4",
+     "name": "약수·배수 도전",
+     "types": [
+      "factors",
+      "gcd",
+      "lcm"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e5c",
+   "title": "분수 더하기",
+   "line": "수 감각",
+   "color": "berry",
+   "seed": "잘게 맞춰 더하기: 합의 감각",
+   "stages": [
+    {
+     "id": "s1",
+     "name": "크기가 같은 분수",
+     "types": [
+      "equivFrac"
+     ]
+    },
+    {
+     "id": "s2",
+     "name": "같은 조각 더하기",
+     "types": [
+      "sameDenom"
+     ]
+    },
+    {
+     "id": "s3",
+     "name": "조각 맞춰 더하기",
+     "types": [
+      "commonDenom"
+     ]
+    },
+    {
+     "id": "s4",
+     "name": "분수 계산 도전",
+     "types": [
+      "equivFrac",
+      "sameDenom",
+      "commonDenom"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e6a",
+   "title": "비와 속력",
+   "line": "변화",
+   "color": "sky",
+   "seed": "속력 = 그래프 기울기: 변화율",
+   "stages": [
+    {
+     "id": "s1",
+     "name": "비율 맞추기",
+     "types": [
+      "ratioScale"
+     ]
+    },
+    {
+     "id": "s2",
+     "name": "속력 구하기",
+     "types": [
+      "speedCalc"
+     ]
+    },
+    {
+     "id": "s3",
+     "name": "누가 빠를까",
+     "types": [
+      "speedCompare"
+     ]
+    },
+    {
+     "id": "s4",
+     "name": "속력 도전",
+     "types": [
+      "ratioScale",
+      "speedCalc",
+      "speedCompare"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e6b",
+   "title": "원의 넓이",
+   "line": "넓이",
+   "color": "sun",
+   "seed": "끝없이 잘게 자르기: 극한과 적분",
+   "stages": [
+    {
+     "id": "s1",
+     "name": "잘라 붙이면",
+     "types": [
+      "circleRect"
+     ]
+    },
+    {
+     "id": "s2",
+     "name": "원의 넓이",
+     "types": [
+      "circleArea"
+     ]
+    },
+    {
+     "id": "s3",
+     "name": "더 잘게 자르면",
+     "types": [
+      "moreSlices"
+     ]
+    },
+    {
+     "id": "s4",
+     "name": "원 도전",
+     "types": [
+      "circleRect",
+      "circleArea",
+      "moreSlices"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e6c",
+   "title": "정비례",
+   "line": "관계",
+   "color": "leaf",
+   "seed": "대응 규칙: 함수의 시작",
+   "stages": [
+    {
+     "id": "s1",
+     "name": "표 채우기",
+     "types": [
+      "propTable"
+     ]
+    },
+    {
+     "id": "s2",
+     "name": "규칙 찾기",
+     "types": [
+      "propRule"
+     ]
+    },
+    {
+     "id": "s3",
+     "name": "멀리 내다보기",
+     "types": [
+      "propPredict"
+     ]
+    },
+    {
+     "id": "s4",
+     "name": "정비례 도전",
+     "types": [
+      "propTable",
+      "propRule",
+      "propPredict"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m1a",
+   "title": "음수와 수직선",
+   "line": "수 감각",
+   "color": "berry",
+   "seed": "수직선 위의 변화량",
+   "stages": [
+    {
+     "id": "s1",
+     "name": "어느 쪽이 작을까",
+     "types": [
+      "intCompare"
+     ]
+    },
+    {
+     "id": "s2",
+     "name": "수직선 위 이동",
+     "types": [
+      "intAdd"
+     ]
+    },
+    {
+     "id": "s3",
+     "name": "기온 변화",
+     "types": [
+      "tempChange"
+     ]
+    },
+    {
+     "id": "s4",
+     "name": "정수 도전",
+     "types": [
+      "intCompare",
+      "intAdd",
+      "tempChange"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m1b",
+   "title": "식과 저울",
+   "line": "관계",
+   "color": "leaf",
+   "seed": "모르는 수 찾기: 방정식",
+   "stages": [
+    {
+     "id": "s1",
+     "name": "식의 값",
+     "types": [
+      "exprValue"
+     ]
+    },
+    {
+     "id": "s2",
+     "name": "저울 맞추기",
+     "types": [
+      "eqSolve1"
+     ]
+    },
+    {
+     "id": "s3",
+     "name": "두 걸음 방정식",
+     "types": [
+      "eqSolve2"
+     ]
+    },
+    {
+     "id": "s4",
+     "name": "방정식 도전",
+     "types": [
+      "exprValue",
+      "eqSolve1",
+      "eqSolve2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m1c",
+   "title": "좌표와 그래프",
+   "line": "관계",
+   "color": "leaf",
+   "seed": "수와 그림 잇기: 함수 그래프",
+   "stages": [
+    {
+     "id": "s1",
+     "name": "좌표 읽기",
+     "types": [
+      "coordRead"
+     ]
+    },
+    {
+     "id": "s2",
+     "name": "그래프에서 찾기",
+     "types": [
+      "graphFind"
+     ]
+    },
+    {
+     "id": "s3",
+     "name": "기울기 a",
+     "types": [
+      "propGraph"
+     ]
+    },
+    {
+     "id": "s4",
+     "name": "좌표 도전",
+     "types": [
+      "coordRead",
+      "graphFind",
+      "propGraph"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m2a",
+   "title": "일차함수와 기울기",
+   "line": "변화",
+   "color": "sky",
+   "seed": "변화율이 일정한 함수: 미분의 출발점",
+   "stages": [
+    {
+     "id": "s1",
+     "name": "표로 변화율",
+     "types": [
+      "slopeTable"
+     ]
+    },
+    {
+     "id": "s2",
+     "name": "그래프 기울기",
+     "types": [
+      "slopeRead"
+     ]
+    },
+    {
+     "id": "s3",
+     "name": "직선의 식",
+     "types": [
+      "interceptRead"
+     ]
+    },
+    {
+     "id": "s4",
+     "name": "일차함수 도전",
+     "types": [
+      "slopeTable",
+      "slopeRead",
+      "interceptRead"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m2b",
+   "title": "확률",
+   "line": "확률·논리",
+   "color": "teal",
+   "seed": "빠짐없이 세고 비율로",
+   "stages": [
+    {
+     "id": "s1",
+     "name": "경우의 수",
+     "types": [
+      "countCases"
+     ]
+    },
+    {
+     "id": "s2",
+     "name": "주사위 확률",
+     "types": [
+      "probDice"
+     ]
+    },
+    {
+     "id": "s3",
+     "name": "주머니 확률",
+     "types": [
+      "probBag"
+     ]
+    },
+    {
+     "id": "s4",
+     "name": "확률 도전",
+     "types": [
+      "countCases",
+      "probDice",
+      "probBag"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m2c",
+   "title": "피타고라스",
+   "line": "도형",
+   "color": "grape",
+   "seed": "넓이로 보는 길이: 거리와 기울기",
+   "stages": [
+    {
+     "id": "s1",
+     "name": "빗변 구하기",
+     "types": [
+      "pythC"
+     ]
+    },
+    {
+     "id": "s2",
+     "name": "나머지 변",
+     "types": [
+      "pythLeg"
+     ]
+    },
+    {
+     "id": "s3",
+     "name": "직각삼각형 찾기",
+     "types": [
+      "isRight"
+     ]
+    },
+    {
+     "id": "s4",
+     "name": "피타고라스 도전",
+     "types": [
+      "pythC",
+      "pythLeg",
+      "isRight"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m3a",
+   "title": "제곱근",
+   "line": "수 감각",
+   "color": "berry",
+   "seed": "끝없는 소수: 실수와 극한",
+   "stages": [
+    {
+     "id": "s1",
+     "name": "한 변 구하기",
+     "types": [
+      "sqrtSquare"
+     ]
+    },
+    {
+     "id": "s2",
+     "name": "루트 2",
+     "types": [
+      "sqrtTwo"
+     ]
+    },
+    {
+     "id": "s3",
+     "name": "어디쯤일까",
+     "types": [
+      "sqrtBetween"
+     ]
+    },
+    {
+     "id": "s4",
+     "name": "제곱근 도전",
+     "types": [
+      "sqrtSquare",
+      "sqrtTwo",
+      "sqrtBetween"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m3b",
+   "title": "이차함수",
+   "line": "변화",
+   "color": "sky",
+   "seed": "곳마다 다른 기울기: 미분이 필요한 이유",
+   "stages": [
+    {
+     "id": "s1",
+     "name": "변화가 변한다",
+     "types": [
+      "quadTable"
+     ]
+    },
+    {
+     "id": "s2",
+     "name": "더 가파른 곳",
+     "types": [
+      "quadGrowth"
+     ]
+    },
+    {
+     "id": "s3",
+     "name": "꼭짓점",
+     "types": [
+      "quadVertex"
+     ]
+    },
+    {
+     "id": "s4",
+     "name": "이차함수 도전",
+     "types": [
+      "quadTable",
+      "quadGrowth",
+      "quadVertex"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m3c",
+   "title": "미적분 다리",
+   "line": "변화",
+   "color": "sky",
+   "seed": "미분(순간 기울기)과 적분(쌓인 넓이)",
+   "stages": [
+    {
+     "id": "s1",
+     "name": "평균 변화율",
+     "types": [
+      "secantSlope"
+     ]
+    },
+    {
+     "id": "s2",
+     "name": "순간 기울기",
+     "types": [
+      "instantSlope"
+     ]
+    },
+    {
+     "id": "s3",
+     "name": "그래프 아래 넓이",
+     "types": [
+      "accumArea"
+     ]
+    },
+    {
+     "id": "s4",
+     "name": "계단으로 어림",
+     "types": [
+      "stairArea"
+     ]
+    },
+    {
+     "id": "s5",
+     "name": "미적분 다리 도전",
+     "types": [
+      "secantSlope",
+      "instantSlope",
+      "accumArea",
+      "stairArea"
+     ]
+    }
+   ]
+  }
+ ]
 }

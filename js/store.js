@@ -2,6 +2,7 @@
 // 1) 먼저 기기(localStorage)에 저장  2) Firebase가 연결돼 있으면 같은 내용을 DB에도 보낸다.
 import { initFirebase } from './firebase.js';
 import { firebaseConfig } from './firebase-config.js';
+import { levelOfUnit, levelById } from './data.js';
 
 const KEY = 'yeolkan-forest-v1';
 const MAX_LOCAL_ATTEMPTS = 300;
@@ -15,7 +16,7 @@ const DEFAULT = {
   partner: '',           // 마을·방에 나오는 친구 id
   items: {},             // { rug: true }
   room: {},              // { slot1: 'rug' }
-  settings: { limitOn: false, playMin: 20, drawMax: 3, sound: true, pin: '0000', units: { u1: true }, openStages: false },
+  settings: { limitOn: false, playMin: 20, drawMax: 3, sound: true, pin: '0000', units: { u1: true }, openStages: false, level: 'k6', use3d: true },
   lastUnit: 'u1',
   daily: {},             // { 20261206: { playMs, draws } }
   pending: null,         // { draw: { result, at } }
@@ -164,7 +165,11 @@ export function resetAll() {
 }
 
 // ---------- 단원 개방(부모가 정함) ----------
+// 학년마다 첫 단원은 늘 열려 있고, 나머지는 부모가 켠다.
 export function unitOpen(id) {
-  if (id === 'u1') return true;
+  if (levelOfUnit(id).units[0] === id) return true;
   return !!(store.state.settings.units && store.state.settings.units[id]);
 }
+
+// 지금 고른 학년(부모 화면에서 바꿈)
+export function currentLevel() { return levelById(store.state.settings.level || 'k6'); }
