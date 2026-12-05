@@ -134,15 +134,16 @@ export function render(root, { resume = false } = {}) {
     speak('알이 나왔어! 톡톡 세 번 두드려 봐.');
     s.querySelector('#tapEgg').addEventListener('click', tapEgg);
   }
-  let tapping = false;
+  let tapping = false, eggTaps = 0;
   async function tapEgg() {
     if (tapping) return;
     tapping = true;
+    eggTaps += 1;
+    if (eggTaps >= 3) sfx.crack(); else sfx.knock(); // 누르는 순간 소리
     const r = await w.tapEgg();
     tapping = false;
     if (!alive) return;
     if (r === 'crack1' || r === 'crack2') {
-      sfx.crack();
       const n = r === 'crack1' ? 1 : 2;
       s.querySelector('#eggLine').textContent = n === 1 ? '톡! 한 번 더!' : '톡톡! 마지막 한 번!';
       speak(n === 1 ? '하나!' : '둘!');
@@ -175,8 +176,8 @@ export function render(root, { resume = false } = {}) {
     let crack = 0;
     const paint = () => { main.innerHTML = `<div class="hatch-col reveal"><div class="egg-stage">${EGG('shake', crack)}</div><p class="big-line">${crack < 2 ? '알이 흔들흔들…' : '톡, 톡! 곧 나온다!'}</p></div>`; };
     paint();
-    sfx.crack();
-    later(() => { crack = 1; paint(); sfx.crack(); }, 700);
+    sfx.knock();
+    later(() => { crack = 1; paint(); sfx.knock(); }, 700);
     later(() => { crack = 2; paint(); sfx.crack(); }, 1400);
     later(viewReveal, 2100);
   }

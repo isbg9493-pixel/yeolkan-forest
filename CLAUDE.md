@@ -12,6 +12,7 @@
 - `js/three/` 3D: `index.js`(불러오기·켜고 끄기, 화면은 이것만 쓴다) · `world.js`(숲섬·알 부화 기계·가벼운 물리·연출) · `friend3d.js`(툰 수 친구·도감 썸네일). monstudy 에서 가져와 고친 코드.
 - `js/screens/road.js` '미적분까지 가는 길'(노선 × 학년 표)
 - `js/parts/effects.js` 별가루·빛줄기
+- `assets/sfx/*.mp3` 효과음(Kenney CC0). 새로 가져온 소리·그림·코드는 `assets/LICENSES.md` 에 출처·라이선스를 꼭 적는다. 라이선스 없는 저장소·CC-NC·GPL 은 가져오지 않는다.
 - `data/units.json`: `lines`(노선 6개), `levels`(k6·k7·e1~e6·m1~m3, 학년마다 단원 3개), `units`(33단원, 각 단원 `seed`=미적분으로 이어지는 씨앗, 스테이지의 types 로 문제 유형을 고른다), `data/friends.json`, `data/items.json`
 
 ## 문제 하나의 모양 (questions/*.js 의 gen 이 돌려줌)

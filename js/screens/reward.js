@@ -43,7 +43,7 @@ export function render(root, { unitId = 'u1', stageId, results = [], ms = 0 } = 
   root.appendChild(s);
   wireGo(s, go);
   s.querySelector('#again').addEventListener('click', () => go('play', { unitId: unit.id, stageId: stage.id }));
-  sfx.sparkle();
+  sfx.fanfare();
   burst(s.querySelector('.stars'), 26);
   const t = setTimeout(() => speak(`별 ${stars}개! 열매 ${berries}개를 받았어. ${line}`), 600);
   return () => clearTimeout(t);

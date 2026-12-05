@@ -1,14 +1,42 @@
-// 효과음(Web Audio)과 음성(브라우저 TTS). 소리는 모두 이 파일에서만 낸다.
+// 효과음과 음성(브라우저 TTS). 소리는 모두 이 파일에서만 낸다.
+// 효과음: assets/sfx/*.mp3 (Kenney, CC0 — assets/LICENSES.md). 못 불러오면 Web Audio 합성음으로 대신한다.
 let ctx = null;
 let enabled = true;
 let voice = null; // 고른 한국어 목소리
 
 export const NUM_WORDS = ['영', '하나', '둘', '셋', '넷', '다섯', '여섯', '일곱', '여덟', '아홉', '열'];
 
+const SFX_FILES = ['tap', 'pop', 'ding', 'soft', 'sparkle', 'fanfare', 'knock', 'crack'];
+const VOL = { tap: 0.5, pop: 0.7, ding: 0.7, soft: 0.45, sparkle: 0.7, fanfare: 0.6, knock: 0.8, crack: 0.7 };
+const buffers = {};
+let loading = false;
+function loadSfx() {
+  if (loading || !ctx) return;
+  loading = true;
+  SFX_FILES.forEach((name) => {
+    fetch(`assets/sfx/${name}.mp3`)
+      .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(name))))
+      .then((ab) => new Promise((res, rej) => ctx.decodeAudioData(ab, res, rej))) // 옛 Safari는 콜백 방식만 된다
+      .then((buf) => { buffers[name] = buf; })
+      .catch(() => {}); // 없으면 합성음
+  });
+}
+function play(name) {
+  if (!enabled || !ctx || !buffers[name]) return false;
+  const src = ctx.createBufferSource();
+  const g = ctx.createGain();
+  src.buffer = buffers[name];
+  g.gain.value = VOL[name] ?? 0.7;
+  src.connect(g).connect(ctx.destination);
+  src.start();
+  return true;
+}
+
 export function unlock() {
   try {
     if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
     if (ctx.state === 'suspended') ctx.resume();
+    loadSfx();
   } catch (e) { ctx = null; }
   // iOS: 첫 터치 안에서 한 번 말해야 이후 음성이 나온다
   if ('speechSynthesis' in window) {
@@ -36,13 +64,16 @@ function tone(freq, dur, type = 'sine', vol = 0.15, delay = 0) {
   o.stop(t + dur + 0.05);
 }
 
+// 파일 소리가 있으면 그것, 없으면 합성음
 export const sfx = {
-  pop() { tone(660, 0.09, 'triangle'); tone(990, 0.08, 'triangle', 0.1, 0.05); },
-  ding() { [784, 988, 1319].forEach((f, i) => tone(f, 0.2, 'sine', 0.14, i * 0.09)); },
-  soft() { tone(392, 0.16, 'sine', 0.1); tone(330, 0.2, 'sine', 0.08, 0.12); },
-  sparkle() { [1319, 1568, 2093, 2637].forEach((f, i) => tone(f, 0.15, 'triangle', 0.08, i * 0.07)); },
-  tap() { tone(520, 0.05, 'square', 0.05); },
-  crack() { tone(180, 0.12, 'sawtooth', 0.08); tone(140, 0.12, 'sawtooth', 0.06, 0.1); }
+  pop() { if (!play('pop')) { tone(660, 0.09, 'triangle'); tone(990, 0.08, 'triangle', 0.1, 0.05); } },
+  ding() { if (!play('ding')) [784, 988, 1319].forEach((f, i) => tone(f, 0.2, 'sine', 0.14, i * 0.09)); },
+  soft() { if (!play('soft')) { tone(392, 0.16, 'sine', 0.1); tone(330, 0.2, 'sine', 0.08, 0.12); } },
+  sparkle() { if (!play('sparkle')) [1319, 1568, 2093, 2637].forEach((f, i) => tone(f, 0.15, 'triangle', 0.08, i * 0.07)); },
+  fanfare() { if (!play('fanfare')) [523, 659, 784, 1047].forEach((f, i) => tone(f, 0.25, 'triangle', 0.12, i * 0.12)); },
+  tap() { if (!play('tap')) tone(520, 0.05, 'square', 0.05); },
+  knock() { if (!play('knock')) tone(240, 0.08, 'triangle', 0.12); },
+  crack() { if (!play('crack')) { tone(180, 0.12, 'sawtooth', 0.08); tone(140, 0.12, 'sawtooth', 0.06, 0.1); } }
 };
 
 // ---------- 음성 ----------
