@@ -62,7 +62,7 @@ export function friendSVG(id, { size = 160, label = '', mood = 'happy', ghost = 
   const aria = label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"';
   const cls = `friend${live ? ' live' : ''}`;
   if (ghost) {
-    return `<svg class="${cls}" ${aria} width="${size}" height="${size}" viewBox="0 0 190 190"><path d="M95 60c42 0 64 30 64 62 0 34-26 52-64 52s-64-18-64-52c0-32 22-62 64-62z" fill="#EFE6DA" stroke="#C9B9A6" stroke-width="3" stroke-dasharray="8 7"/><text x="95" y="134" text-anchor="middle" font-family="Jua, sans-serif" font-size="46" fill="#B8A898">?</text></svg>`;
+    return `<svg class="${cls}" ${aria} width="${size}" height="${size}" viewBox="0 0 190 190"><path d="M95 60c42 0 64 30 64 62 0 34-26 52-64 52s-64-18-64-52c0-32 22-62 64-62z" fill="#EFE6DA" stroke="#C9B9A6" stroke-width="3" stroke-dasharray="8 7"/><text x="95" y="134" text-anchor="middle" font-family="NanumSquareRound, sans-serif" font-size="46" fill="#B8A898">?</text></svg>`;
   }
   const defs = (base) => `<defs>
 <radialGradient id="${g}b" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="${shade(base, 0.55)}"/><stop offset=".55" stop-color="${base}"/><stop offset="1" stop-color="${shade(base, -0.18)}"/></radialGradient>
@@ -86,7 +86,7 @@ export function friendSVG(id, { size = 160, label = '', mood = 'happy', ghost = 
 <path d="M95 62c46 0 70 32 70 64 0 36-28 54-70 54s-70-18-70-54c0-32 24-64 70-64z" fill="url(#${g}b)" stroke="${ink}" stroke-width="3.5"/>
 <path d="M55 98c8-16 22-26 38-28" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".75"/>
 ${eyes}${cheeks}${mouth}
-<text x="95" y="171" text-anchor="middle" font-family="Jua, sans-serif" font-size="20" fill="${ink}">10</text></g></svg>`;
+<text x="95" y="171" text-anchor="middle" font-family="NanumSquareRound, sans-serif" font-size="20" fill="${ink}">10</text></g></svg>`;
   }
 
   const c = PAIR_COLORS[pairIndex(p.num)];

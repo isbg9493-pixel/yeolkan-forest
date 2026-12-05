@@ -66,7 +66,7 @@ export function mc(q) {
 
 // ---- 그림 ----
 const svg = (w, h, inner, cls = '') => `<svg class="viz ${cls}" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true">${inner}</svg>`;
-const T = (x, y, t, { size = 22, color = INK, anchor = 'middle', weight = '' } = {}) => `<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="Jua, sans-serif" font-size="${size}" fill="${color}" ${weight}>${t}</text>`;
+const T = (x, y, t, { size = 22, color = INK, anchor = 'middle', weight = '' } = {}) => `<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="NanumSquareRound, sans-serif" font-size="${size}" fill="${color}" ${weight}>${t}</text>`;
 export { T as svgText };
 
 // 칸 격자: fillFn(x,y) → 색 또는 null

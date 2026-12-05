@@ -1,0 +1,4 @@
+/* 나눔스퀘어라운드(OFL-1.1, NAVER) — 둥글고 또렷해서 아이가 읽기 쉽다. 저장소 안에 넣어 CDN 없이도 뜬다. */
+@font-face { font-family: 'NanumSquareRound'; font-weight: 400; font-style: normal; font-display: swap; src: url('../assets/fonts/NanumSquareRoundR.woff2') format('woff2'); }
+@font-face { font-family: 'NanumSquareRound'; font-weight: 700; font-style: normal; font-display: swap; src: url('../assets/fonts/NanumSquareRoundB.woff2') format('woff2'); }
+@font-face { font-family: 'NanumSquareRound'; font-weight: 800; font-style: normal; font-display: swap; src: url('../assets/fonts/NanumSquareRoundEB.woff2') format('woff2'); }

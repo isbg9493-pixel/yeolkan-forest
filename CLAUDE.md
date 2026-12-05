@@ -29,12 +29,14 @@
 
 ## 3D
 - three.js 0.170 은 index.html importmap(CDN). 물리 엔진은 쓰지 않고 world.js 안에서 알 14개를 직접 계산한다.
+- 수 친구 3D 몸은 `assets/models/n1~n9.glb`·`c1~c5.glb`(Quaternius CC0, 움직임 Idle·Walk·Jump·Yes·Dance/Wave). `buildFriendAsync(id)` 로 만들고, 못 불러오면 절차 친구로 대체. 움직임은 `friendAct(g, 'Walk'|'Idle'|'Jump'|'Yes'|'Dance')`.
+- 머리 위 잎 수 = 자기 수는 어떤 몸이든 꼭 붙인다(머리 뼈 'Head' 를 따라다님). 모델 geometry 는 여러 친구가 같이 써서 지우지 않는다(`userData.shared`).
 - 3D는 마을·알 부화 기계·도감 썸네일만. 문제 화면은 2D. 화면 전환 때 router 가 `hideWorld()`, 3D 화면이 `showWorld(mode)` 로 다시 켠다.
 - 3D를 못 쓰면(WebGL 없음·CDN 실패·부모가 끔 `settings.use3d=false`) `getWorld()` 가 null → 2D 그대로. 3D 화면도 2D 경로를 지운 적 없다.
 - 3D 화면의 DOM은 `.screen.three`, 2D 전용 그림은 `.hide3d`, 3D 누르기는 `.world-tap` → `world.pickAt(x, y)`.
 
 ## 꼭 지킬 것
-1. 색·글꼴·크기는 `css/tokens.css` 변수만 쓴다. 화면 파일에 색 코드를 새로 쓰지 않는다(SVG 그림 안 색은 예외).
+1. 색·글꼴·크기는 `css/tokens.css` 변수만 쓴다(글꼴은 나눔스퀘어라운드 하나, 제목 `--fw-title` 800·본문 `--fw-body` 700, `assets/fonts` 에 들어 있음). 화면 파일에 색 코드를 새로 쓰지 않는다(SVG 그림 안 색은 예외).
 2. DB는 `store.js` 의 `update()`, `addAttempt()` 로만 읽고 쓴다. 화면이 Firebase를 직접 부르지 않는다.
 3. 아이에게 보이는 모든 지시는 `speak()` 로도 읽어 준다. 버튼 높이 64px 이상.
 4. 오답에 벌점·빨간 X·부정 문구를 쓰지 않는다. 대신 힌트 사다리(다시 듣기 → 반짝 → 같이 세기 → 정답 보여 주기).

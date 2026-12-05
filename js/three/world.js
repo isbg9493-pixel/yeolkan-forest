@@ -3,7 +3,7 @@
 // 문제 화면은 2D 그대로. 이 파일은 three.js 를 쓰는 화면에서만 동적으로 불러온다.
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { part, toon, GEO, buildFriend, animateFriend, disposeGroup, textSprite, PAIR } from './friend3d.js';
+import { part, toon, GEO, buildFriendAsync, animateFriend, friendAct, disposeGroup, textSprite, PAIR, preloadModels } from './friend3d.js';
 
 const rnd = (a, b) => a + Math.random() * (b - a);
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
@@ -251,46 +251,64 @@ export function createWorld(canvas) {
     }
     return { x: 4, z: 3 };
   }
-  function setResidents(ids) {
+  let resToken = 0;
+  async function setResidents(ids) {
+    const my = ++resToken;
+    const built = await Promise.all(ids.slice(0, 9).map((id) => buildFriendAsync(id)));
+    if (my !== resToken) { built.forEach(disposeGroup); return; }
     for (const r of residents) { scene.remove(r.g); disposeGroup(r.g); }
     residents.length = 0;
-    ids.slice(0, 9).forEach((id) => {
-      const g = buildFriend(id); g.scale.multiplyScalar(0.58);
+    built.forEach((g) => {
+      const id = g.userData.id;
+      g.scale.multiplyScalar(0.62);
       const sp = freeSpot(); g.position.set(sp.x, 0, sp.z);
+      g.rotation.y = rnd(-1, 1);
       g.traverse((o) => { o.userData.friendId = id; });
+      g.visible = mode === 'village';
       scene.add(g);
-      residents.push({ g, target: freeSpot(), wait: rnd(0, 3), speed: rnd(0.7, 1.1), hop: 0 });
+      residents.push({ g, target: freeSpot(), wait: rnd(0, 3), speed: rnd(0.7, 1.0), hop: 0, walking: false });
     });
   }
-  function setPartner(id) {
+  let partnerToken = 0;
+  async function setPartner(id) {
     if (id === partnerId) return;
-    if (partner) { scene.remove(partner); disposeGroup(partner); partner = null; }
     partnerId = id;
-    if (!id) return;
-    partner = buildFriend(id);
+    const my = ++partnerToken;
+    const g = id ? await buildFriendAsync(id) : null;
+    if (my !== partnerToken) { if (g) disposeGroup(g); return; }
+    if (partner) { scene.remove(partner); disposeGroup(partner); partner = null; }
+    if (!g) return;
+    partner = g;
     partner.position.set(0, 0, 3.1);
     partner.traverse((o) => { o.userData.friendId = id; o.userData.partner = true; });
+    partner.visible = mode === 'village';
     scene.add(partner);
+    friendAct(partner, 'Yes');
   }
   function stepResidents(dt) {
     for (const r of residents) {
       animateFriend(r.g, dt);
-      if (r.wait > 0) { r.wait -= dt; r.g.position.y = 0; continue; }
+      const model = r.g.userData.model;
+      if (r.wait > 0) {
+        r.wait -= dt; if (!model) r.g.position.y = 0;
+        if (r.walking) { r.walking = false; friendAct(r.g, 'Idle'); if (Math.random() < 0.35) friendAct(r.g, pick(['Yes', 'Dance', 'Jump'])); }
+        continue;
+      }
+      if (!r.walking) { r.walking = true; friendAct(r.g, 'Walk'); }
       const dx = r.target.x - r.g.position.x, dz = r.target.z - r.g.position.z, d = Math.hypot(dx, dz);
       if (d < 0.15) { r.target = freeSpot(); r.wait = rnd(1.5, 4); continue; }
-      const step = Math.min(d, r.speed * dt);
+      const step = Math.min(d, r.speed * (model ? 0.8 : 1) * dt);
       r.g.position.x += (dx / d) * step; r.g.position.z += (dz / d) * step;
-      r.hop += dt * 9; r.g.position.y = Math.abs(Math.sin(r.hop)) * 0.16;
+      if (!model) { r.hop += dt * 9; r.g.position.y = Math.abs(Math.sin(r.hop)) * 0.16; }
       let diff = Math.atan2(dx, dz) - r.g.rotation.y; diff = Math.atan2(Math.sin(diff), Math.cos(diff));
       r.g.rotation.y += diff * Math.min(1, dt * 6);
     }
     if (partner) animateFriend(partner, dt);
   }
   // 짝꿍 깡충(눌렀을 때)
-  async function hopPartner() {
+  function hopPartner() {
     if (!partner) return;
-    await tween(partner.position, { y: 0.8 }, 0.22, 'out');
-    await tween(partner.position, { y: 0 }, 0.35, 'bounce');
+    friendAct(partner, pick(['Jump', 'Yes', 'Dance']));
   }
 
   // ---------- 카메라 ----------
@@ -330,6 +348,7 @@ export function createWorld(canvas) {
     endGacha();
     const g = gacha = { id: resultId };
     const gone = () => gacha !== g; // 화면을 떠나면 연출을 멈춘다
+    buildFriendAsync(resultId).then((f) => { if (gacha === g) g.ready3d = f; else disposeGroup(f); });
     // 1) 손잡이 돌리기 + 돔 흔들기
     await flyCam('hatch', 0.6);
     if (gone()) return;
@@ -378,14 +397,15 @@ export function createWorld(canvas) {
     flash.intensity = 30; tween(flash, { intensity: 0 }, 0.9, 'out');
     tween(top.position, { y: 1.2, x: -0.4 }, 0.5, 'out'); tween(top.rotation, { z: 1.4 }, 0.5, 'out');
     tween(bot.position, { y: -0.3 }, 0.4, 'in');
-    const f = buildFriend(g.id);
+    const f = g.ready3d || await buildFriendAsync(g.id);
+    if (gacha !== g) { disposeGroup(f); return 'open'; }
     f.position.set(at.x, 0, at.z); f.scale.setScalar(0.01);
     scene.add(f); g.friend = f;
     await tween(f.scale, { x: 1, y: 1, z: 1 }, 0.6, 'back');
     scene.remove(e);
     if (gacha !== g) { scene.remove(f); return 'open'; }
-    await tween(f.position, { y: 0.9 }, 0.25, 'out');
-    await tween(f.position, { y: 0 }, 0.4, 'bounce');
+    friendAct(f, 'Jump');
+    setTimeout(() => { if (gacha === g) friendAct(f, 'Dance'); }, 900);
     return 'open';
   }
   function endGacha() {
@@ -442,6 +462,7 @@ export function createWorld(canvas) {
 
   window.addEventListener('resize', resize);
   resize();
+  preloadModels(['n1', 'n2', 'n3', 'n4', 'n5', 'n6', 'n7', 'n8', 'n9']);
   setLamps(0);
 
   return {

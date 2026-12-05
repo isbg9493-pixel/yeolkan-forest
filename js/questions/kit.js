@@ -50,7 +50,7 @@ export function numberLine({ from = 0, to = 20, token = null, hops = [], marks =
     const big = v % 5 === 0;
     s += `<line x1="${x(v)}" y1="${big ? 96 : 102}" x2="${x(v)}" y2="${big ? 124 : 118}" stroke="#4A3B32" stroke-width="${big ? 3.5 : 2.5}"/>`;
     const hl = marks.includes(v);
-    if (!hidden.includes(v)) s += `<text x="${x(v)}" y="152" text-anchor="middle" font-family="Jua, sans-serif" font-size="${hl ? 30 : 22}" fill="${hl ? '#e0566c' : '#4A3B32'}">${v}</text>`;
+    if (!hidden.includes(v)) s += `<text x="${x(v)}" y="152" text-anchor="middle" font-family="NanumSquareRound, sans-serif" font-size="${hl ? 30 : 22}" fill="${hl ? '#e0566c' : '#4A3B32'}">${v}</text>`;
   }
   hops.forEach(([a, b], i) => {
     const xa = x(a), xb = x(b), mid = (xa + xb) / 2;

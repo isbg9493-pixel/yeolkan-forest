@@ -29,8 +29,11 @@
   --line-grape: #9B6BE8;
   --line-teal: #14A3A3;
 
-  --font-title: 'Jua', 'Apple SD Gothic Neo', sans-serif;
-  --font-body: 'Gowun Dodum', 'Apple SD Gothic Neo', sans-serif;
+  /* 나눔스퀘어라운드 하나로: 제목·숫자는 아주 굵게, 본문은 굵게(아이가 읽기 쉽게) */
+  --font-title: 'NanumSquareRound', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --font-body: 'NanumSquareRound', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --fw-title: 800;
+  --fw-body: 700;
 
   --fs-num: clamp(40px, 5vw, 56px);
   --fs-title: clamp(28px, 3.4vw, 40px);

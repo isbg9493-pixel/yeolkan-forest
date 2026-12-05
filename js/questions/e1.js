@@ -10,7 +10,7 @@ function hundred({ hl = [], q = null, path = [] } = {}) {
     const n = i + 1, x = (i % 10) * c + 4, y = Math.floor(i / 10) * c + 4;
     const on = hl.includes(n), isQ = n === q, onPath = path.includes(n);
     s += `<rect x="${x}" y="${y}" width="${c}" height="${c}" fill="${isQ ? COL.SUN : on ? COL.BERRY : onPath ? '#D7ECFF' : '#fff'}" stroke="${COL.INK}" stroke-width="1.2"/>`;
-    s += `<text x="${x + c / 2}" y="${y + 27}" text-anchor="middle" font-family="Jua, sans-serif" font-size="17" fill="${COL.INK}">${isQ ? '?' : n}</text>`;
+    s += `<text x="${x + c / 2}" y="${y + 27}" text-anchor="middle" font-family="NanumSquareRound, sans-serif" font-size="17" fill="${COL.INK}">${isQ ? '?' : n}</text>`;
   }
   return `<svg class="viz hundred" viewBox="0 0 408 408" width="408" height="408" aria-hidden="true">${s}</svg>`;
 }
