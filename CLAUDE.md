@@ -8,7 +8,8 @@
 - `js/app.js` 시작 · `js/router.js` 화면 전환 · `js/store.js` 상태와 저장 · `js/firebase.js` Firebase · `js/sound.js` 효과음과 음성 · `js/game.js` 게임 규칙 · `js/ui.js` 공통 조각 · `js/data.js` 콘텐츠 읽기
 - `js/screens/*.js` 화면 하나에 파일 하나. `render(root, params)` 를 내보내고, 필요하면 정리 함수를 돌려준다.
 - `js/parts/` 10칸 틀, 수 친구 그림
-- `js/questions/u1.js`~`u8.js` 6·7세·초1·2 단원(단원마다 파일), `e1.js`~`e6.js`·`m1.js`~`m3.js` 학년마다 파일(단원 id 앞 두 글자로 연결), `kit.js`·`kit2.js` 문제 그림 재료(`kit2.mc()` 로 보기형 문제를 짧게 만든다), `index.js` 단원 연결
+- `js/questions/u1.js`~`u8.js` 6·7세·초1·2 단원(단원마다 파일), `e1.js`~`e6.js`·`m1.js`~`m3.js` 학년마다 파일(단원 id 앞 두 글자로 연결)
+  - **초1~중3 생성기(e1~m3)의 원본은 wonri-engine `v1/gen/yk/`** (MKL WORLD 공용 엔진, 2026-12 M7). 시작할 때 `loadEngineGens()`가 엔진 모듈로 바꿔 끼우고, 못 불러오면 이 폴더 사본을 쓴다. 생성기를 고칠 땐 **엔진 쪽을 먼저** 고치고 사본도 맞춰 둔다. u1~u8은 열칸숲에만 있다., `kit.js`·`kit2.js` 문제 그림 재료(`kit2.mc()` 로 보기형 문제를 짧게 만든다), `index.js` 단원 연결
 - `js/three/` 3D: `index.js`(불러오기·켜고 끄기, 화면은 이것만 쓴다) · `world.js`(숲섬·알 부화 기계·가벼운 물리·연출) · `friend3d.js`(툰 수 친구·도감 썸네일). monstudy 에서 가져와 고친 코드.
 - `js/screens/road.js` '미적분까지 가는 길'(노선 × 학년 표)
 - `js/parts/effects.js` 별가루·빛줄기

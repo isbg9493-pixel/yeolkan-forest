@@ -2,6 +2,7 @@
 import { loadStore, store } from './store.js';
 import { setVoicePrefs } from './sound.js';
 import { loadData } from './data.js';
+import { loadEngineGens } from './questions/index.js';
 import { register, go } from './router.js';
 import * as start from './screens/start.js';
 import * as village from './screens/village.js';
@@ -21,7 +22,7 @@ for (const [name, v] of Object.entries(views)) register(name, v);
 async function boot() {
   const app = document.getElementById('app');
   try {
-    await Promise.all([loadData(), loadStore()]);
+    await Promise.all([loadData(), loadStore(), loadEngineGens().catch(() => false)]);
     setVoicePrefs({ name: store.state.settings.voice, rate: store.state.settings.rate });
     go('start');
   } catch (e) {
